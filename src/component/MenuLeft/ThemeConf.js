@@ -1,29 +1,11 @@
+import graphite from "../../template/markdown/graphite";
+import ocean from "../../template/markdown/ocean";
+import pine from "../../template/markdown/pine";
+import slate from "../../template/markdown/slate";
+import clay from "../../template/markdown/clay";
+import paper from "../../template/markdown/paper";
+
 export default [
-  {
-    themeId: "1653",
-    coinItemId: null,
-    name: "锤子便签主题第2版",
-    cover: "https://files.mdnice.com/pic/c781d9a9-6116-4f60-9eac-f2132844b73d.png",
-    css:
-      "/* 自定义样式，实时生效，浏览器实时缓存 */\n\n/* 全局属性\n * 页边距 padding: 30px;\n * 全文字体 font-family: ptima-Regular;\n * 英文换行 word-break: break-all;\n */\n\n.nice-wx-box{\n  padding: 0;\n  margin:0;\n}\n\n#nice {\n  background-color: #fbf7ee;\n    /* 注：请在大括号内改写！！！ */\n  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n  'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n  'Noto Color Emoji' !important;\n  color: #635753 !important;\n  padding: 10px 10px;\n}\n\n/* 段落，下方未标注标签参数均同此处\n * 上边距 margin-top: 5px;\n * 下边距 margin-bottom: 5px;\n * 行高 line-height: 26px;\n * 词间距 word-spacing: 3px;\n * 字间距 letter-spacing: 3px;\n * 对齐 text-align: left;\n * 颜色 color: #3e3e3e;\n * 字体大小 font-size: 16px;\n * 首行缩进 text-indent: 2em;\n */\n#nice p {\n  \tcolor: #635753;\n    /* 注：请在大括号内改写！！！ */\n  line-height: 2\n}\n\n/* 一级标题 */\n#nice h1 {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 一级标题内容 */\n#nice h1 .content {\n  color: #635753;\n    /* 注：请在大括号内改写！！！ */\n}\n\n/* 一级标题前缀 */\n#nice h1 .prefix {\n  color: #635753;\n    /* 注：请在大括号内改写！！！ */\n}\n\n/* 一级标题后缀 */\n#nice h1 .suffix {\n  color: #635753;\n    /* 注：请在大括号内改写！！！ */\n}\n\n/* 二级标题 */\n#nice h2 {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 二级标题内容 */\n#nice h2 .content {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 二级标题前缀 */\n#nice h2 .prefix {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 二级标题后缀 */\n#nice h2 .suffix {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 三级标题 */\n#nice h3 {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 三级标题内容 */\n#nice h3 .content {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 三级标题前缀 */\n#nice h3 .prefix {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 三级标题后缀 */\n#nice h3 .suffix {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 无序列表整体样式\n * list-style-type: square|circle|disc;\n */\n#nice ul {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 有序列表整体样式\n * list-style-type: upper-roman|lower-greek|lower-alpha;\n */\n#nice ol {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 列表内容，不要设置li\n */\n#nice li section {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 一级引用\n * 左边缘颜色 border-left-color: black;\n * 背景色 background: gray;\n */\n#nice .multiquote-1 {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 一级引用文字 */\n#nice .multiquote-1 p {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 二级引用\n */\n#nice .multiquote-2 {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 二级引用文字 */\n#nice .multiquote-2 p {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 三级引用\n */\n#nice .multiquote-3 {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 三级引用文字 */\n#nice .multiquote-3 p {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 链接 \n * border-bottom: 1px solid #009688;\n */\n#nice a {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n  border-bottom: 1px solid #ebdfd5;\n}\n\n/* 加粗 */\n#nice strong {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 斜体 */\n#nice em {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 加粗斜体 */\n#nice em strong {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 删除线 */\n#nice del {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 分隔线\n * 粗细、样式和颜色\n * border-top: 1px solid #3e3e3e;\n */\n#nice hr {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 图片\n * 宽度 width: 80%;\n * 居中 margin: 0 auto;\n * 居左 margin: 0 0;\n */\n#nice img {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 行内代码 */\n#nice p code, #nice li code {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n \n}\n\n/* \n * 代码块不换行 display: -webkit-box !important;\n * 代码块换行 display: block;\n */\n#nice pre code {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n  \n}\n\n/*\n * 表格内的单元格\n * 字体大小 font-size: 16px;\n * 边框 border: 1px solid #ccc;\n * 内边距 padding: 5px 10px;\n */\n#nice table tr th,\n#nice table tr td {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* \n * 某一列表格列宽控制\n * n 可以修改为具体数字，不修改时表示所有列\n * 最小列宽 min-width: 85px;\n */\n#nice table tr th:nth-of-type(n),\n#nice table tr td:nth-of-type(n){\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 脚注文字 */\n#nice .footnote-word {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 脚注上标 */\n#nice .footnote-ref {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* \"参考资料\"四个字 \n * 内容 content: \"参考资料\";\n */\n#nice .footnotes-sep:before {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 参考资料编号 */\n#nice .footnote-num {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 参考资料文字 */\n#nice .footnote-item p { \n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 参考资料解释 */\n#nice .footnote-item p em {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 行间公式\n * 最大宽度 max-width: 300% !important;\n */\n#nice .block-equation svg {\n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\n/* 行内公式\n */\n#nice .inline-equation svg {  \n    /* 注：请在大括号内改写！！！ */\n  color: #635753;\n}\n\nimg{\n  width: 100%;\n  box-shadow: 14px 14px 28px #e6e6e6, -14px -14px 28px #fff;\n  border: 9px solid #ffffff;\n  outline: 1px solid #ebdfd5;\n\n}\n\n.custom::before {\n background-color: #fbf7ee !important;\n  \n}\n\ncode {\n  background-color: #fbf7ee !important;\n  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n  'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n  'Noto Color Emoji' !important;\n}",
-    article: "https://mp.weixin.qq.com/s/sqP9w3LU7eNZ9uq5MC0JDA",
-    html: null,
-    exampleHtml: null,
-    authorId: null,
-    authorName: "老法师昭昭",
-    authorEmail: null,
-    description: "锤子便签主题：不要因为走的太远，就忘记了为什么出发",
-    sort: null,
-    checked: true,
-    userThemeId: 48049,
-    userThemeType: 0,
-    fixThemeId: null,
-    price: null,
-    tmpPrice: 200,
-    isPublic: true,
-    createTime: "2021-06-04T10:26:24.000+0800",
-    updateTime: "2021-06-15T12:01:14.000+0800",
-  },
   {
     themeId: "1348",
     coinItemId: null,
@@ -250,5 +232,41 @@ export default [
     isPublic: true,
     createTime: "2020-04-04T09:57:55.000+0800",
     updateTime: "2020-11-21T23:11:44.000+0800",
+  },
+  {
+    themeId: "graphite",
+    name: "石墨",
+    css: graphite,
+    isNew: true,
+  },
+  {
+    themeId: "ocean",
+    name: "海蓝",
+    css: ocean,
+    isNew: true,
+  },
+  {
+    themeId: "pine",
+    name: "松绿",
+    css: pine,
+    isNew: true,
+  },
+  {
+    themeId: "slate",
+    name: "墨灰",
+    css: slate,
+    isNew: true,
+  },
+  {
+    themeId: "clay",
+    name: "暖砂",
+    css: clay,
+    isNew: true,
+  },
+  {
+    themeId: "paper",
+    name: "素笺",
+    css: paper,
+    isNew: true,
   },
 ];

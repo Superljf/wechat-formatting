@@ -45,7 +45,8 @@ class StyleEditor extends Component {
         const style = `/*自定义样式，实时生效*/\n\n` + css;
         this.props.content.setCustomStyle(style);
         this.props.onStyleChange && this.props.onStyleChange(style);
-        this.props.navbar.setTemplateNum(themeList.length - 1);
+        const customIndex = themeList.findIndex((item) => item.themeId === "custom");
+        this.props.navbar.setTemplateNum(customIndex >= 0 ? customIndex : themeList.length - 1);
       },
       onCancel: () => {},
     });
@@ -56,7 +57,8 @@ class StyleEditor extends Component {
     const {themeList} = this.props.content;
     // focus状态很重要，初始化时被调用则不会进入条件
     if (this.focus) {
-      if (templateNum !== themeList.length - 1) {
+      const currentTheme = themeList[templateNum];
+      if (!currentTheme || currentTheme.themeId !== "custom") {
         this.showConfirm();
       } else {
         const style = editor.getValue();

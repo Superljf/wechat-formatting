@@ -6,7 +6,13 @@ import "./common.css";
 const menu = (
   <Menu>
     <Menu.Item>
-      <a id="nice-menu-guide" className="nice-menu-item" href="/guide.html" target="_blank" rel="noopener noreferrer">
+      <a
+        id="nice-menu-guide"
+        className="nice-menu-item"
+        href={`${process.env.PUBLIC_URL}/guide.html`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <span>
           <span className="nice-menu-flag" />
           <span className="nice-menu-name">使用指南</span>
@@ -14,7 +20,13 @@ const menu = (
       </a>
     </Menu.Item>
     <Menu.Item>
-      <a id="nice-menu-faq" className="nice-menu-item" href="/faq.html" target="_blank" rel="noopener noreferrer">
+      <a
+        id="nice-menu-faq"
+        className="nice-menu-item"
+        href={`${process.env.PUBLIC_URL}/faq.html`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <span>
           <span className="nice-menu-flag" />
           <span className="nice-menu-name">常见问题</span>
@@ -31,7 +43,7 @@ class Help extends Component {
         <a
           id="nice-menu-help"
           className="nice-menu-link"
-          href="/guide.html"
+          href={`${process.env.PUBLIC_URL}/guide.html`}
           onClick={(e) => {
             e.preventDefault();
           }}

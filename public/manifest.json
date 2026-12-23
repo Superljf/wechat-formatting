@@ -5,15 +5,15 @@
   "description": "免费的微信公众号 Markdown 排版工具。在线编辑、实时预览、自定义主题，一键复制到公众号、知乎与掘金。",
   "lang": "zh-CN",
   "dir": "ltr",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone"],
   "orientation": "any",
   "categories": ["productivity", "utilities"],
   "screenshots": [
     {
-      "src": "/mockup.png",
+      "src": "./mockup.png",
       "sizes": "2400x1350",
       "type": "image/png",
       "form_factor": "wide",
@@ -24,7 +24,7 @@
   "theme_color": "#f59e0b",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -35,12 +35,12 @@
       "name": "使用指南",
       "short_name": "指南",
       "description": "如何把 Markdown 复制到微信公众号",
-      "url": "/guide.html"
+      "url": "./guide.html"
     },
     {
       "name": "常见问题",
       "short_name": "问答",
-      "url": "/faq.html"
+      "url": "./faq.html"
     }
   ]
 }

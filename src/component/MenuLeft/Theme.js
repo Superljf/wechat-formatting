@@ -39,21 +39,45 @@ class Theme extends React.Component {
       ...ThemeConf,
       {themeId: "custom", name: "自定义", css: TEMPLATE.custom},
     ];
+    // 先记下旧列表，避免新增主题后，原来选中的主题序号错位
+    const oldThemeListRaw = window.localStorage.getItem(THEME_LIST);
     this.props.content.setThemeList(themeList);
 
-    const templateNum = parseInt(window.localStorage.getItem(TEMPLATE_NUM), 10);
+    let templateNum = parseInt(window.localStorage.getItem(TEMPLATE_NUM), 10);
+    if (oldThemeListRaw) {
+      try {
+        const oldThemeList = JSON.parse(oldThemeListRaw);
+        const oldTheme = oldThemeList[templateNum];
+        if (oldTheme) {
+          const mappedNum = themeList.findIndex(
+            (item) => item.themeId === oldTheme.themeId || item.name === oldTheme.name,
+          );
+          if (mappedNum >= 0) {
+            templateNum = mappedNum;
+            this.props.navbar.setTemplateNum(mappedNum);
+          } else {
+            templateNum = 0;
+            this.props.navbar.setTemplateNum(0);
+          }
+        }
+      } catch (e) {
+        console.log(e);
+      }
+    }
+    if (!themeList[templateNum]) {
+      templateNum = 0;
+      this.props.navbar.setTemplateNum(0);
+    }
 
     // 主题样式初始化，属于自定义主题则从localstorage中读数据
     let style = "";
-    if (templateNum === themeList.length - 1) {
+    const currentTheme = themeList[templateNum];
+    if (currentTheme && currentTheme.themeId === "custom") {
       style = window.localStorage.getItem(STYLE);
+    } else if (currentTheme && currentTheme.css) {
+      style = currentTheme.css;
     } else {
-      if (templateNum) {
-        const {css} = themeList[templateNum];
-        style = css;
-      } else {
-        style = TEMPLATE.normal;
-      }
+      style = TEMPLATE.normal;
     }
     this.props.content.setStyle(style);
     replaceStyle(MARKDOWN_THEME_ID, style);
@@ -75,7 +99,6 @@ class Theme extends React.Component {
                 <span className="nice-themeselect-theme-item-name">{option.name}</span>
                 {option.isNew && <span className="nice-themeselect-theme-item-new">new</span>}
               </span>
-              <span className="nice-themeselect-theme-item-author">{option.authorName}</span>
             </div>
           </Menu.Item>
         ))}
