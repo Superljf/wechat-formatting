@@ -4,7 +4,6 @@ import {Menu, Dropdown} from "antd";
 import FullScreen from "./View/FullScreen";
 import EditArea from "./View/EditArea";
 import PreviewArea from "./View/PreviewArea";
-import ThemeArea from "./View/ThemeArea";
 
 import "./common.css";
 
@@ -21,9 +20,6 @@ const menu = (
     </Menu.Item>
     <Menu.Item>
       <PreviewArea />
-    </Menu.Item>
-    <Menu.Item>
-      <ThemeArea />
     </Menu.Item>
   </Menu>
 );

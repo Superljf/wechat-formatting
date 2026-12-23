@@ -2,7 +2,7 @@ import React from "react";
 import {Menu, Dropdown} from "antd";
 import {observer, inject} from "mobx-react";
 
-import {RIGHT_SYMBOL, TEMPLATE_NUM, MARKDOWN_THEME_ID, THEME_LIST, STYLE, THEME_API, TOKEN} from "../../utils/constant";
+import {RIGHT_SYMBOL, TEMPLATE_NUM, MARKDOWN_THEME_ID, THEME_LIST} from "../../utils/constant";
 import {replaceStyle} from "../../utils/helper";
 import ThemeConf from "./ThemeConf";
 import TEMPLATE from "../../template/index";
@@ -10,35 +10,17 @@ import "./Theme.css";
 
 @inject("content")
 @inject("navbar")
-@inject("view")
 @observer
 class Theme extends React.Component {
   changeTemplate = (item) => {
     const index = parseInt(item.key, 10);
-    const {themeId, css} = this.props.content.themeList[index];
+    const {css} = this.props.content.themeList[index];
     this.props.navbar.setTemplateNum(index);
-
-    // 更新style编辑器
-    if (themeId === "custom") {
-      this.props.content.setCustomStyle();
-      // 切换自定义自动打开css编辑
-      this.props.view.setStyleEditorOpen(true);
-    } else {
-      this.props.content.setStyle(css);
-    }
-  };
-
-  toggleStyleEditor = () => {
-    const {isStyleEditorOpen} = this.props.view;
-    this.props.view.setStyleEditorOpen(!isStyleEditorOpen);
+    this.props.content.setStyle(css);
   };
 
   componentDidMount = async () => {
-    const themeList = [
-      {themeId: "normal", name: "默认主题", css: TEMPLATE.normal},
-      ...ThemeConf,
-      {themeId: "custom", name: "自定义", css: TEMPLATE.custom},
-    ];
+    const themeList = [{themeId: "normal", name: "默认主题", css: TEMPLATE.normal}, ...ThemeConf];
     // 先记下旧列表，避免新增主题后，原来选中的主题序号错位
     const oldThemeListRaw = window.localStorage.getItem(THEME_LIST);
     this.props.content.setThemeList(themeList);
@@ -69,16 +51,8 @@ class Theme extends React.Component {
       this.props.navbar.setTemplateNum(0);
     }
 
-    // 主题样式初始化，属于自定义主题则从localstorage中读数据
-    let style = "";
     const currentTheme = themeList[templateNum];
-    if (currentTheme && currentTheme.themeId === "custom") {
-      style = window.localStorage.getItem(STYLE);
-    } else if (currentTheme && currentTheme.css) {
-      style = currentTheme.css;
-    } else {
-      style = TEMPLATE.normal;
-    }
+    const style = currentTheme && currentTheme.css ? currentTheme.css : TEMPLATE.normal;
     this.props.content.setStyle(style);
     replaceStyle(MARKDOWN_THEME_ID, style);
   };
@@ -102,18 +76,6 @@ class Theme extends React.Component {
             </div>
           </Menu.Item>
         ))}
-        <Menu.Divider />
-
-        <li className="nice-themeselect-menu-item">
-          <div id="nice-menu-view-css" className="nice-themeselect-theme-item" onClick={this.toggleStyleEditor}>
-            <span>
-              <span className="nice-themeselect-theme-item-flag">
-                {this.props.view.isStyleEditorOpen && <span>{RIGHT_SYMBOL}</span>}
-              </span>
-              <span className="nice-themeselect-theme-item-name">查看主题 CSS</span>
-            </span>
-          </div>
-        </li>
       </Menu>
     );
     const currentTheme = (themeList[templateNum] && themeList[templateNum].name) || "主题";

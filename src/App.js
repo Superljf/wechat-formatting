@@ -11,8 +11,8 @@ import Dialog from "./layout/Dialog";
 import Navbar from "./layout/Navbar";
 import Footer from "./layout/Footer";
 import Sidebar from "./layout/Sidebar";
-import StyleEditor from "./layout/StyleEditor";
 import EditorMenu from "./layout/EditorMenu";
+import PaneSplitter from "./component/PaneSplitter/PaneSplitter";
 import SearchBox from "./component/SearchBox";
 import TEMPLATE from "./template/index";
 import {version} from "../package.json";
@@ -36,6 +36,14 @@ import pluginCenter from "./utils/pluginCenter";
 import appContext from "./utils/appContext";
 import {uploadAdaptor} from "./utils/imageHosting";
 import bindHotkeys, {betterTab, rightClick} from "./utils/hotkey";
+import {
+  loadPaneSizes,
+  savePaneSizes,
+  getVisiblePaneKeys,
+  normalizePaneSizes,
+  equalPaneSizes,
+  resizePanePair,
+} from "./utils/paneSplit";
 import {message} from "antd";
 
 console.log(`「Markdown 在线编辑器 | 公众号内容排版工具」当前版本为：`, version);
@@ -55,7 +63,11 @@ class App extends Component {
     this.handleThrottleChange = throttle(this.handleChange, THROTTLE_MD_RENDER_TIME);
     this.state = {
       focus: false,
+      paneSizes: loadPaneSizes(),
+      draggingSplitter: null,
     };
+    this.paneDrag = null;
+    this.textContainer = null;
   }
 
   componentDidMount() {
@@ -115,6 +127,7 @@ class App extends Component {
     document.removeEventListener("webkitfullscreenchange", this.solveScreenChange);
     document.removeEventListener("mozfullscreenchange", this.solveScreenChange);
     document.removeEventListener("MSFullscreenChange", this.solveScreenChange);
+    this.stopPaneDrag();
   }
 
   setCustomImageHosting = () => {
@@ -170,6 +183,101 @@ class App extends Component {
   setCurrentIndex(index) {
     this.index = index;
   }
+
+  getPaneMinPercent = () => {
+    const width = this.textContainer ? this.textContainer.clientWidth : 0;
+    if (!width) {
+      return 18;
+    }
+    return Math.max(16, (180 / width) * 100);
+  };
+
+  getPaneStyle = (paneKey, visibleKeys, paneSizes) => {
+    if (!visibleKeys.includes(paneKey) || visibleKeys.length === 1) {
+      return visibleKeys.length === 1 ? {flex: "1 1 auto", width: "100%"} : undefined;
+    }
+    return {
+      flex: `${paneSizes[paneKey]} 1 0px`,
+      width: "auto",
+      maxWidth: "none",
+      minWidth: 0,
+    };
+  };
+
+  refreshPaneEditors = () => {
+    const {markdownEditor} = this.props.content;
+    if (markdownEditor) {
+      markdownEditor.refresh();
+    }
+  };
+
+  startPaneDrag = (leftKey, rightKey, event) => {
+    if (!this.textContainer) {
+      return;
+    }
+    const visibleKeys = getVisiblePaneKeys(this.props.view);
+    const paneSizes = normalizePaneSizes(this.state.paneSizes, visibleKeys);
+    this.paneDrag = {
+      leftKey,
+      rightKey,
+      startX: event.clientX,
+      startSizes: paneSizes,
+      containerWidth: this.textContainer.clientWidth,
+    };
+    this.setState({draggingSplitter: `${leftKey}-${rightKey}`});
+    document.body.classList.add("nice-pane-dragging");
+    window.addEventListener("pointermove", this.handlePaneDrag);
+    window.addEventListener("pointerup", this.stopPaneDrag);
+    window.addEventListener("pointercancel", this.stopPaneDrag);
+  };
+
+  handlePaneDrag = (event) => {
+    if (!this.paneDrag) {
+      return;
+    }
+    const {leftKey, rightKey, startX, startSizes, containerWidth} = this.paneDrag;
+    const deltaPercent = ((event.clientX - startX) / containerWidth) * 100;
+    const paneSizes = resizePanePair(startSizes, leftKey, rightKey, deltaPercent, this.getPaneMinPercent());
+    this.setState({paneSizes}, this.refreshPaneEditors);
+  };
+
+  stopPaneDrag = () => {
+    if (!this.paneDrag && !this.state.draggingSplitter) {
+      window.removeEventListener("pointermove", this.handlePaneDrag);
+      window.removeEventListener("pointerup", this.stopPaneDrag);
+      window.removeEventListener("pointercancel", this.stopPaneDrag);
+      document.body.classList.remove("nice-pane-dragging");
+      return;
+    }
+    this.paneDrag = null;
+    window.removeEventListener("pointermove", this.handlePaneDrag);
+    window.removeEventListener("pointerup", this.stopPaneDrag);
+    window.removeEventListener("pointercancel", this.stopPaneDrag);
+    document.body.classList.remove("nice-pane-dragging");
+    this.setState({draggingSplitter: null}, () => {
+      this.setState((prevState) => {
+        savePaneSizes(prevState.paneSizes);
+        return prevState;
+      });
+      this.refreshPaneEditors();
+    });
+  };
+
+  resetPaneSizes = () => {
+    const visibleKeys = getVisiblePaneKeys(this.props.view);
+    this.setState(
+      (prevState) => ({
+        paneSizes: equalPaneSizes(prevState.paneSizes, visibleKeys),
+      }),
+      () => {
+        this.setState((prevState) => {
+          savePaneSizes(prevState.paneSizes);
+          return prevState;
+        });
+        this.refreshPaneEditors();
+      },
+    );
+  };
 
   solveScreenChange = () => {
     const {isImmersiveEditing} = this.props.view;
@@ -241,17 +349,6 @@ class App extends Component {
     this.props.onTextBlur && this.props.onTextBlur(editor.getValue());
   };
 
-  getStyleInstance = (instance) => {
-    if (instance) {
-      this.styleEditor = instance.editor;
-      this.styleEditor.on("keyup", (cm, e) => {
-        if ((e.keyCode >= 65 && e.keyCode <= 90) || e.keyCode === 189) {
-          cm.showHint(e);
-        }
-      });
-    }
-  };
-
   handleDrop = (instance, e) => {
     if (!(e.dataTransfer && e.dataTransfer.files)) {
       return;
@@ -309,8 +406,11 @@ class App extends Component {
 
   render() {
     const {previewType} = this.props.navbar;
-    const {isEditAreaOpen, isPreviewAreaOpen, isStyleEditorOpen, isImmersiveEditing} = this.props.view;
+    const {isEditAreaOpen, isPreviewAreaOpen, isImmersiveEditing} = this.props.view;
     const {isSearchOpen} = this.props.dialog;
+    const visibleKeys = getVisiblePaneKeys(this.props.view);
+    const paneSizes = normalizePaneSizes(this.state.paneSizes, visibleKeys);
+    const showSplitter = !isImmersiveEditing && isEditAreaOpen && isPreviewAreaOpen;
 
     const parseHtml = markdownParser.render(this.props.content.content);
 
@@ -318,11 +418,6 @@ class App extends Component {
       "nice-md-editing": !isImmersiveEditing,
       "nice-md-editing-immersive": isImmersiveEditing,
       "nice-md-editing-hide": !isEditAreaOpen,
-    });
-
-    const styleEditingClass = classnames({
-      "nice-style-editing": true,
-      "nice-style-editing-hide": isImmersiveEditing,
     });
 
     const richTextClass = classnames({
@@ -343,11 +438,21 @@ class App extends Component {
 
     return (
       <appContext.Consumer>
-        {({defaultTitle, onStyleChange, onStyleBlur, onStyleFocus, token}) => (
+        {({defaultTitle, token}) => (
           <div className="nice-app">
             <Navbar title={defaultTitle} token={token} />
-            <div className={textContainerClass}>
-              <div id="nice-md-editor" className={mdEditingClass} onMouseOver={(e) => this.setCurrentIndex(1, e)}>
+            <div
+              className={textContainerClass}
+              ref={(node) => {
+                this.textContainer = node;
+              }}
+            >
+              <div
+                id="nice-md-editor"
+                className={mdEditingClass}
+                style={isImmersiveEditing ? undefined : this.getPaneStyle("edit", visibleKeys, paneSizes)}
+                onMouseOver={(e) => this.setCurrentIndex(1, e)}
+              >
                 {isSearchOpen && <SearchBox />}
                 <CodeMirror
                   value={this.props.content.content}
@@ -372,7 +477,19 @@ class App extends Component {
                   ref={this.getInstance}
                 />
               </div>
-              <div id="nice-rich-text" className={richTextClass} onMouseOver={(e) => this.setCurrentIndex(2, e)}>
+              {showSplitter && (
+                <PaneSplitter
+                  isDragging={this.state.draggingSplitter === "edit-preview"}
+                  onDragStart={(event) => this.startPaneDrag("edit", "preview", event)}
+                  onReset={this.resetPaneSizes}
+                />
+              )}
+              <div
+                id="nice-rich-text"
+                className={richTextClass}
+                style={this.getPaneStyle("preview", visibleKeys, paneSizes)}
+                onMouseOver={(e) => this.setCurrentIndex(2, e)}
+              >
                 <Sidebar />
                 <div
                   id={BOX_ID}
@@ -395,12 +512,6 @@ class App extends Component {
                   />
                 </div>
               </div>
-
-              {isStyleEditorOpen && (
-                <div id="nice-style-editor" className={styleEditingClass}>
-                  <StyleEditor onStyleChange={onStyleChange} onStyleBlur={onStyleBlur} onStyleFocus={onStyleFocus} />
-                </div>
-              )}
 
               <Dialog />
               <EditorMenu />

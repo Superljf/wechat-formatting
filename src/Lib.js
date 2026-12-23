@@ -88,7 +88,7 @@ class Lib extends Component {
           <Result
             icon={<SvgIcon name="smile" style={style.svgIcon} />}
             title="请使用电脑💻设备打开"
-            subTitle="Markdown 在线编辑器 | 公众号内容排版工具：支持自定义样式的 Markdown 在线编辑器；致力于微信公众号、知乎、稀土掘金等平台发文更容易。"
+            subTitle="Markdown 在线编辑器 | 公众号内容排版工具：致力于微信公众号、知乎、稀土掘金等平台发文更容易。"
           />
         )}
       </Provider>

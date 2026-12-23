@@ -5,8 +5,6 @@ class View {
 
   @observable isPreviewAreaOpen = true;
 
-  @observable isStyleEditorOpen = false;
-
   @observable isImmersiveEditing = false;
 
   @action
@@ -17,11 +15,6 @@ class View {
   @action
   setPreviewAreaOpen = (isPreviewAreaOpen) => {
     this.isPreviewAreaOpen = isPreviewAreaOpen;
-  };
-
-  @action
-  setStyleEditorOpen = (isStyleEditorOpen) => {
-    this.isStyleEditorOpen = isStyleEditorOpen;
   };
 
   @action

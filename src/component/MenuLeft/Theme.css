@@ -39,8 +39,7 @@
   width: 320px;
   max-width: calc(100vw - 24px);
 }
-.nice-overlay-theme .ant-dropdown-menu-item-divider,
-.nice-overlay-theme .nice-themeselect-menu-item {
+.nice-overlay-theme .ant-dropdown-menu-item-divider {
   grid-column: 1 / -1;
 }
 .nice-overlay-theme .nice-themeselect-theme-item {

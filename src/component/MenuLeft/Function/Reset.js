@@ -12,14 +12,13 @@ class Reset extends Component {
   showConfirm = () => {
     Modal.confirm({
       title: "确认重置么?",
-      content: "重置后将丢失本地保存的文本和自定义样式",
+      content: "重置后将丢失本地保存的文本",
       okText: "确定",
       okType: "danger",
       cancelText: "取消",
       onOk: () => {
         this.props.content.setContent(TEMPLATE.content);
         this.props.content.setStyle(TEMPLATE.normal);
-        this.props.content.setCustomStyle(TEMPLATE.custom);
         this.props.navbar.setTemplateNum(0);
         message.success("重置成功！");
       },

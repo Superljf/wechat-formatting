@@ -41,21 +41,24 @@
   }
 }
 
-/* 编辑器最多会被分成三份width:33.3%，当两份时根据flex-grow:1伸展 */
-.nice-md-editing,
-.nice-style-editing {
+.nice-md-editing {
   position: relative;
-  width: 33.3%;
-  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
   word-wrap: break-word;
   z-index: 1;
+}
+
+.nice-md-editing .CodeMirror,
+.nice-md-editing-immersive .CodeMirror {
+  height: 100%;
 }
 
 .nice-marked-text {
   display: flex;
   justify-content: center;
-  width: 33.3%;
-  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
   padding: 20px;
   word-wrap: break-word;
   position: relative;
@@ -77,10 +80,6 @@
   width: 100%;
   padding: 20px 35px 20px 20px;
   box-shadow: none;
-}
-
-.nice-style-editing-hide {
-  display: none;
 }
 
 .nice-md-editing-hide {
@@ -110,6 +109,9 @@
   .nice-md-editing {
     display: none;
   }
+  .nice-pane-splitter {
+    display: none;
+  }
   .nice-navbar {
     display: none;
   }
@@ -120,9 +122,6 @@
     overflow: visible;
     box-shadow: none;
     width: 100%;
-  }
-  .nice-style-editing {
-    display: none;
   }
   #nice-rich-text {
     padding: 0 !important;

@@ -1,5 +1,5 @@
 import {observable, action} from "mobx";
-import {CONTENT, STYLE, MARKDOWN_THEME_ID, BASIC_THEME_ID, STYLE_LABELS, THEME_LIST} from "../utils/constant";
+import {CONTENT, MARKDOWN_THEME_ID, BASIC_THEME_ID, STYLE_LABELS, THEME_LIST} from "../utils/constant";
 import {replaceStyle, addStyleLabel} from "../utils/helper";
 import TEMPLATE from "../template/index";
 
@@ -34,17 +34,6 @@ class Content {
     this.style = style;
     replaceStyle(MARKDOWN_THEME_ID, style);
   };
-
-  // 自定义样式
-  @action
-  setCustomStyle = (style = "") => {
-    // 如果传入则更新
-    if (style) {
-      window.localStorage.setItem(STYLE, style);
-    }
-    this.style = window.localStorage.getItem(STYLE);
-    replaceStyle(MARKDOWN_THEME_ID, this.style);
-  };
 }
 
 const store = new Content();
@@ -53,16 +42,10 @@ const store = new Content();
 if (!window.localStorage.getItem(CONTENT)) {
   window.localStorage.setItem(CONTENT, TEMPLATE.content);
 }
-if (!window.localStorage.getItem(STYLE)) {
-  window.localStorage.setItem(STYLE, TEMPLATE.custom);
-}
 if (!window.localStorage.getItem(THEME_LIST)) {
   window.localStorage.setItem(
     THEME_LIST,
-    JSON.stringify([
-      {themeId: "normal", name: "默认主题", css: TEMPLATE.normal},
-      {themeId: "custom", name: "自定义", css: TEMPLATE.custom},
-    ]),
+    JSON.stringify([{themeId: "normal", name: "默认主题", css: TEMPLATE.normal}]),
   );
 }
 

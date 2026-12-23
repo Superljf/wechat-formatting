@@ -1,0 +1,33 @@
+.nice-pane-splitter {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 8px;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+}
+
+.nice-pane-splitter::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+  background: #e5e7eb;
+  transition: background-color 120ms ease, width 120ms ease, left 120ms ease;
+}
+
+.nice-pane-splitter:hover::after,
+.nice-pane-splitter.is-dragging::after {
+  left: 2px;
+  width: 4px;
+  background: #1478cc;
+}
+
+.nice-pane-dragging,
+.nice-pane-dragging * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}

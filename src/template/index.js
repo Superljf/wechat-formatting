@@ -1,4 +1,3 @@
-import custom from "./markdown/custom";
 import normal from "./markdown/normal";
 
 import content from "./content.md";
@@ -22,7 +21,6 @@ import basic from "./basic";
 export default {
   basic,
   normal,
-  custom,
   code: {
     atomOneDark,
     atomOneLight,
