@@ -3,9 +3,9 @@
   --nice-nav-muted: #5c6f69;
   --nice-nav-hover: #eef5f1;
   --nice-nav-line: rgba(22, 56, 47, 0.08);
-  --nice-nav-cta: #188a54;
-  --nice-nav-cta-hover: #147548;
-  --nice-nav-cta-active: #11633d;
+  --nice-nav-cta: #07c160;
+  --nice-nav-cta-hover: #06ad56;
+  --nice-nav-cta-active: #059a4c;
 }
 
 .nice-menu-item {

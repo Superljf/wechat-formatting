@@ -331,7 +331,7 @@
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    width: min(320px, 86vw);
+    width: min(240px, 72vw);
     height: auto;
     background: #fff;
     border-radius: 20px;

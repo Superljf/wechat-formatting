@@ -13,7 +13,7 @@
   "categories": ["productivity", "utilities"],
   "screenshots": [
     {
-      "src": "./favicon.svg",
+      "src": "./favicon.svg?v=3",
       "sizes": "2400x1350",
       "type": "image/png",
       "form_factor": "wide",
@@ -21,10 +21,10 @@
     }
   ],
   "background_color": "#ffffff",
-  "theme_color": "#f59e0b",
+  "theme_color": "#07C160",
   "icons": [
     {
-      "src": "./favicon.svg",
+      "src": "./favicon.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
