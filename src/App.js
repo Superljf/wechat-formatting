@@ -1,7 +1,6 @@
 import React, {Component} from "react";
 import CodeMirror from "@uiw/react-codemirror";
-import "codemirror/addon/search/searchcursor";
-import "codemirror/keymap/sublime";
+import "./utils/codemirrorSetup";
 import "antd/dist/antd.css";
 import {observer, inject} from "mobx-react";
 import classnames from "classnames";
@@ -114,6 +113,7 @@ class App extends Component {
     }
     this.setEditorContent();
     this.setCustomImageHosting();
+    this.applyMarkdownEditorOptions();
   }
 
   componentDidUpdate() {
@@ -128,6 +128,9 @@ class App extends Component {
     document.removeEventListener("mozfullscreenchange", this.solveScreenChange);
     document.removeEventListener("MSFullscreenChange", this.solveScreenChange);
     this.stopPaneDrag();
+    if (this.editorOptionTimer) {
+      window.clearTimeout(this.editorOptionTimer);
+    }
   }
 
   setCustomImageHosting = () => {
@@ -204,11 +207,27 @@ class App extends Component {
     };
   };
 
+  applyMarkdownEditorOptions = () => {
+    const {markdownEditor} = this.props.content;
+    if (!markdownEditor) {
+      this.editorOptionTimer = window.setTimeout(this.applyMarkdownEditorOptions, 50);
+      return;
+    }
+    markdownEditor.setOption("lineWrapping", true);
+    markdownEditor.setOption("theme", "md-mirror");
+    markdownEditor.setOption("mode", "markdown");
+    markdownEditor.setOption("lineNumbers", false);
+    markdownEditor.refresh();
+  };
+
   refreshPaneEditors = () => {
     const {markdownEditor} = this.props.content;
-    if (markdownEditor) {
-      markdownEditor.refresh();
+    if (!markdownEditor) {
+      return;
     }
+    window.requestAnimationFrame(() => {
+      markdownEditor.refresh();
+    });
   };
 
   startPaneDrag = (leftKey, rightKey, event) => {
@@ -285,6 +304,9 @@ class App extends Component {
   };
 
   getInstance = (instance) => {
+    if (!instance || !instance.editor) {
+      return;
+    }
     instance.editor.on("inputRead", function(cm, event) {
       if (event.origin === "paste") {
         var text = event.text[0]; // pasted string
@@ -302,9 +324,8 @@ class App extends Component {
         cm.replaceSelection(new_text);
       }
     });
-    if (instance) {
-      this.props.content.setMarkdownEditor(instance.editor);
-    }
+    this.props.content.setMarkdownEditor(instance.editor);
+    this.applyMarkdownEditorOptions();
   };
 
   handleScroll = () => {

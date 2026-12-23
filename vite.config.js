@@ -107,6 +107,14 @@ export default defineConfig(({mode}) => {
     },
     optimizeDeps: {
       entries: ["index.html"],
+      include: [
+        "codemirror",
+        "codemirror/mode/meta",
+        "codemirror/mode/xml/xml",
+        "codemirror/mode/markdown/markdown",
+        "codemirror/addon/search/searchcursor",
+        "codemirror/keymap/sublime",
+      ],
       esbuildOptions: {
         loader: {
           ".js": "jsx",
