@@ -21,20 +21,6 @@ const menu = (
         </span>
       </a>
     </Menu.Item>
-    <Menu.Item>
-      <a
-        id="nice-menu-about-page"
-        className="nice-menu-item"
-        href="/about.html"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span>
-          <span className="nice-menu-flag" />
-          <span className="nice-menu-name">关于</span>
-        </span>
-      </a>
-    </Menu.Item>
   </Menu>
 );
 

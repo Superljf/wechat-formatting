@@ -104,9 +104,6 @@ class Footer extends Component {
           <a href="/faq.html" target="_blank" rel="noopener noreferrer">
             问答
           </a>
-          <a href="/about.html" target="_blank" rel="noopener noreferrer">
-            关于
-          </a>
         </nav>
         {isPasteHtmlChecked && (
           <div className="nice-footer-message" onClick={this.handleMessage}>

@@ -158,35 +158,6 @@ class Navbar extends Component {
                 </svg>
                 复制
               </button>
-              <nav className="nice-navbar-friends" aria-label="相关站点">
-                <a
-                  className="nice-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://www.niceshare.site/?ref=wechat.jeffjade.com"
-                  onClick={this.closeMobileNav}
-                >
-                  逍遥自在轩
-                </a>
-                <a
-                  className="nice-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://www.jeffjade.com/nicelinks/?ref=wechat.jeffjade.com"
-                  onClick={this.closeMobileNav}
-                >
-                  晚晴幽草轩
-                </a>
-                <a
-                  className="nice-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://www.lovejade.cn/?ref=wechat.jeffjade.com"
-                  onClick={this.closeMobileNav}
-                >
-                  清风明月轩
-                </a>
-              </nav>
             </div>
           </div>
         </div>

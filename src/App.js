@@ -88,9 +88,15 @@ class App extends Component {
           },
         },
       };
-      // eslint-disable-next-line
-      require("mathjax/es5/tex-svg-full");
-      pluginCenter.mathjax = true;
+      // Vite 不支持浏览器端 require，改为动态加载 MathJax
+      import("mathjax/es5/tex-svg-full")
+        .then(() => {
+          pluginCenter.mathjax = true;
+          this.handleUpdateMathjax();
+        })
+        .catch((e) => {
+          console.log(e);
+        });
     } catch (e) {
       console.log(e);
     }
