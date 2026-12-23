@@ -8,7 +8,7 @@
     flex: none;
     align-items: stretch;
     height: 52px;
-    margin: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    margin: 8px 12px 0;
     padding: 4px;
     border: none;
     border-radius: 16px;

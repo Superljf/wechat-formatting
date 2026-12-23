@@ -29,6 +29,6 @@ code {
   }
 
   .ant-message {
-    top: calc(52px + env(safe-area-inset-top) + 8px) !important;
+    top: calc(68px + env(safe-area-inset-top) + 8px) !important;
   }
 }

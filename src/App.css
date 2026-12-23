@@ -4,6 +4,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  background: #f4f7f5;
   font-family: "PingFang SC", BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serifhtml, body;
   font-size: 16px;
 }
@@ -128,6 +129,38 @@
     flex: 1 1 auto;
     width: 100%;
     max-width: none;
+    min-height: 0;
+  }
+
+  .nice-md-editing {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .nice-md-editing .CodeMirror {
+    height: auto !important;
+    min-height: 100%;
+  }
+
+  .nice-md-editing .CodeMirror-scroll {
+    height: auto;
+    min-height: 100%;
+    overflow: visible !important;
+    margin-right: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .nice-md-editing .CodeMirror-sizer {
+    border-right-width: 0;
+  }
+
+  .nice-md-editing .CodeMirror-vscrollbar,
+  .nice-md-editing .CodeMirror-hscrollbar,
+  .nice-md-editing .CodeMirror-scrollbar-filler {
+    display: none !important;
   }
 
   .nice-marked-text {

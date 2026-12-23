@@ -491,6 +491,7 @@ class App extends Component {
                 {isSearchOpen && <SearchBox />}
                 <CodeMirror
                   value={this.props.content.content}
+                  height={isMobile ? "auto" : "100%"}
                   options={{
                     theme: "md-mirror",
                     keyMap: "sublime",
