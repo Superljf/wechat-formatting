@@ -1,28 +1,24 @@
-![公众号 & Markdown 排版](https://lovejade.oss-cn-shenzhen.aliyuncs.com/wechat-markdown-logo.svg)
+![公众号 Markdown 排版](./demo-cover.svg)
 
 请阅读下方文本熟悉工具使用方法，本文可直接拷贝到微信中预览（请使用 **Chrome**、Arc 等现代浏览器）。
 
-## 公众号 & Markdown 排版
+## 公众号 Markdown 排版
 
 - 支持自定义样式的 Markdown 编辑器；
 - 支持微信公众号、知乎和稀土掘金；
-- 欢迎扫码回复「排版」加入用户群；
+- 写完后点击右上角复制，再粘贴到对应后台。
 
-![公众号 & Markdown 排版](https://share.lovejade.cn/screenshots/desktop.png)
+![编辑器界面示意](./demo-shot.svg)
 
 ## Markdown 简介
 
-[Markdown](https://nicelinks.site/tags/Markdown) 是一种轻量级标记语言，排版语法简洁，让人们更多地关注内容本身而非排版。它使用易读易写的纯文本格式编写文档，可与 HTML 混编，可导出 HTML、PDF 以及本身的 .md 格式的文件。因简洁、高效、易读、易写，Markdown 被大量使用，如 Github、ChatGPT、Wikipedia、 [倾城之链](https://nicelinks.site) 等。
-
-在线体验一下 [Markdown 在线编辑器](https://markdown.lovejade.cn/) 。
+Markdown 是一种轻量级标记语言，排版语法简洁，让人们更多地关注内容本身而非排版。它使用易读易写的纯文本格式编写文档，可与 HTML 混编，可导出 HTML、PDF 以及本身的 .md 格式的文件。
 
 千万不要被「标记」、「语言」吓到，Markdown 的语法十分简单，常用的标记符号不超过十个，用于日常写作记录绰绰有余，不到半小时就能完全掌握。
 
-就是这十个不到的标记符号，却能让人**优雅地沉浸式记录，专注内容而不是纠结排版**，达到「心中无尘，码字入神」的境界。
-
 ### 3.1 标题
 
-在文字写书写不同数量的`#`可以完成不同的标题，如下：
+在文字前书写不同数量的`#`可以完成不同的标题，如下：
 
 # 一级标题
 
@@ -79,7 +75,7 @@ _这个是斜体_
 
 微信公众号仅支持公众号文章链接，即域名为`https://mp.weixin.qq.com/`的合法链接。使用方法如下所示：
 
-对于该论述，欢迎读者查阅之前发过的文章，[你是《未来世界的幸存者》么？](https://mp.weixin.qq.com/s/s5IhxV2ooX3JN_X416nidA)
+[示例公众号文章](https://mp.weixin.qq.com/)
 
 ### 3.6 引用
 
@@ -91,9 +87,7 @@ _这个是斜体_
 >
 > 读一本好书，就是在和高尚的人谈话。 **——歌德**
 >
-> [Markdown Nice 最全功能介绍](https://mp.weixin.qq.com/s/lM808MxUu6tp8zU8SBu3sg)
->
-> ![这里写图片描述](https://share.lovejade.cn/screenshots/desktop.png)
+> ![这里写图片描述](./demo-shot.svg)
 
 当使用多个 `>` 符号时，就会变成多级引用
 
@@ -103,9 +97,7 @@ _这个是斜体_
 > >
 > > 读一本好书，就是在和高尚的人谈话。 **——歌德**
 > >
-> > [Markdown Nice 最全功能介绍](https://mp.weixin.qq.com/s/lM808MxUu6tp8zU8SBu3sg)
-> >
-> > ![这里写图片描述](https://share.lovejade.cn/screenshots/desktop.png)
+> > ![这里写图片描述](./demo-shot.svg)
 
 三级引用如下：
 
@@ -113,9 +105,7 @@ _这个是斜体_
 > > >
 > > > 读一本好书，就是在和高尚的人谈话。 **——歌德**
 > > >
-> > > [Markdown Nice 最全功能介绍](https://mp.weixin.qq.com/s/lM808MxUu6tp8zU8SBu3sg)
-> > >
-> > > ![这里写图片描述](https://share.lovejade.cn/screenshots/desktop.png)
+> > > ![这里写图片描述](./demo-shot.svg)
 
 ### 3.7 分割线
 
@@ -151,28 +141,28 @@ _这个是斜体_
 
 插入图片，如果是行内图片则无图例，否则有图例，格式如下：
 
-![这里写图片描述](https://share.lovejade.cn/screenshots/desktop.png)
+![这里写图片描述](./demo-shot.svg)
 
 可以通过在图片尾部添加宽度和高度控制图片大小，用法如下：
 
-![同时设置宽度和高度](https://share.lovejade.cn/screenshots/desktop.png =150x150)
+![同时设置宽度和高度](./demo-shot.svg =150x150)
 
-![只设置宽度，推荐使用百分比](https://share.lovejade.cn/screenshots/desktop.png =40%x)
+![只设置宽度，推荐使用百分比](./demo-shot.svg =40%x)
 
 该语法比较特殊，其他 Markdown 编辑器不完全通用。
 
 支持 jpg、png、gif、svg 等图片格式，**其中 svg 文件仅可在微信公众平台中使用**，svg 文件示例如下：
 
-![公众号 & Markdown 排版](https://lovejade.oss-cn-shenzhen.aliyuncs.com/i-am-svg.svg)
+![示例图标](./favicon.svg)
 
 - 支持图片**拖拽和截图粘贴**到编辑器中上传，上传时使用当前选择的图床。
-- 可使用**格式->图片**上传本地图片，网站目前支持「图壳」图床，失败率低，但是只可保存一天用于排版
+- 可使用**格式->图片**上传本地图片。默认图床仅适合临时排版，正式使用请配置自己的图床。
 
 **注：仅支持 https 的图片，图片粘贴到微信、知乎或掘金时会自动上传其服务器，不必担心使用上述图床会导致图片丢失**。
 
 图片还可以和链接嵌套使用，能够实现推荐卡片的效果，用法如下：
 
-[![Markdown Nice 最全功能介绍](https://lovejade.oss-cn-shenzhen.aliyuncs.com/dance.gif)](https://mp.weixin.qq.com/s/lM808MxUu6tp8zU8SBu3sg)
+[![示例卡片](./demo-cover.svg)](https://mp.weixin.qq.com/)
 
 ## 4. 特殊语法
 
@@ -238,20 +228,17 @@ yaml
 
 如果想要更换代码主题，可在上方挑选，不支持代码主题自定义。
 
-其中**微信代码主题与微信官方一致**，有以下注意事项：
+代码块使用时请注意：
 
-- 带行号且不换行，代码大小与官方一致
 - 需要在代码块处标志语言，否则无法高亮
-- 粘贴到公众号后，用鼠标点代码块内外一次，完成高亮
+- 粘贴到公众号后，如高亮未生效，可用鼠标点代码块内外一次
 
-diff 不能同时和其他语言的高亮同时显示，且需要调整代码主题为微信代码主题以外的代码主题才能看到 diff 效果，使用效果如下:
+diff 效果如下:
 
 ```diff
 + 新增项
 - 删除项
 ```
-
-**其他主题不带行号，可自定义是否换行，代码大小与当前编辑器一致**
 
 ### 4.3 数学公式
 
@@ -296,7 +283,7 @@ TOC 全称为 Table of Content，列出全部标题。由于示例标题过多�
 
 支持注音符号，用法如下：
 
-Markdown Nice 这么好用，简直是{喜大普奔|hē hē hē hē}呀！
+这个排版工具很好用，简直是{喜大普奔|hē hē hē hē}呀！
 
 ### 4.6 横屏滑动幻灯片
 
@@ -304,7 +291,7 @@ Markdown Nice 这么好用，简直是{喜大普奔|hē hē hē hē}呀！
 
 通过`<![](url),![](url)>`这种语法设置横屏滑动滑动片，具体用法如下：
 
-<![蓝1](https://lovejade.oss-cn-shenzhen.aliyuncs.com/blue.jpeg),![绿2](https://lovejade.oss-cn-shenzhen.aliyuncs.com/green.jpeg),![红3](https://lovejade.oss-cn-shenzhen.aliyuncs.com/red.jpeg)>
+<![蓝1](./demo-blue.svg),![绿2](./demo-green.svg),![红3](./demo-red.svg)>
 
 ## 5 其他语法
 
@@ -319,6 +306,6 @@ Markdown Nice 这么好用，简直是{喜大普奔|hē hē hē hē}呀！
 
 不支持，推荐使用开源工具`https://draw.io/`制作后再导入图片
 
-### 5.3 更多文档
+### 5.3 更多说明
 
-更多文档请参考 [markdown-nice-docs](https://preview.mdnice.com/articles/ "更多文档")![公众号 & Markdown 排版](https://share.lovejade.cn/screenshots/desktop.png)
+更多用法可打开底部「指南」和「问答」。

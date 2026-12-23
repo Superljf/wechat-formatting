@@ -1,4 +1,4 @@
-# https://wechat.jeffjade.com/
+# https://superljf.github.io/wechat-formatting/
 User-agent: *
 Allow: /
 
@@ -58,4 +58,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://wechat.jeffjade.com/sitemap.xml
+Sitemap: https://superljf.github.io/wechat-formatting/sitemap.xml

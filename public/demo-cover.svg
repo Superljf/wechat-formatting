@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240">
+  <rect width="800" height="240" fill="#1478CC"/>
+  <text x="400" y="118" text-anchor="middle" fill="#ffffff" font-size="36" font-family="sans-serif">公众号 Markdown 排版</text>
+  <text x="400" y="162" text-anchor="middle" fill="#d6ebff" font-size="18" font-family="sans-serif">左侧写作，右侧预览，一键复制</text>
+</svg>

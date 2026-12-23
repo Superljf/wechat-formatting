@@ -95,20 +95,13 @@ class QiniuOSS extends Component {
           <Input value={secretKey} onChange={this.secretKeyChange} placeholder="例如：qweASDF1234zxcvbqweASD" />
         </Form.Item>
         <Form.Item label="自定义域名" style={style.formItem}>
-          <Input value={link} onChange={this.linkChange} addonBefore="https://" placeholder="例如：qiniu.mdnice.com" />
+          <Input value={link} onChange={this.linkChange} addonBefore="https://" placeholder="例如：cdn.example.com" />
         </Form.Item>
         <Form.Item label="自定义命名空间" style={style.formItem}>
           <Input value={namespace} onChange={this.namespaceChange} placeholder="例如：image/" />
         </Form.Item>
         <Form.Item label="提示" style={style.formItem}>
-          <span>配置后请在右上角进行切换，</span>
-          <a
-            rel="noopener noreferrer"
-            target="_blank"
-            href="https://preview.mdnice.com/article/developer/qiniu-image-hosting/"
-          >
-            七牛云图床配置文档
-          </a>
+          <span>填写七牛云配置后，在右上角切换到七牛云图床。</span>
         </Form.Item>
       </Form>
     );

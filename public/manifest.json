@@ -1,5 +1,5 @@
 {
-  "id": "https://wechat.jeffjade.com/",
+  "id": "https://superljf.github.io/wechat-formatting/",
   "name": "公众号 Markdown 排版",
   "short_name": "公众号排版",
   "description": "免费的微信公众号 Markdown 排版工具。在线编辑、实时预览、自定义主题，一键复制到公众号、知乎与掘金。",
@@ -13,7 +13,7 @@
   "categories": ["productivity", "utilities"],
   "screenshots": [
     {
-      "src": "./mockup.png",
+      "src": "./favicon.svg",
       "sizes": "2400x1350",
       "type": "image/png",
       "form_factor": "wide",

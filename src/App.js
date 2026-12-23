@@ -384,8 +384,8 @@ class App extends Component {
                 >
                   <section
                     id={LAYOUT_ID}
-                    data-tool="mdnice编辑器"
-                    data-website="https://wechat.jeffjade.com/"
+                    data-tool="公众号排版"
+                    data-website="https://superljf.github.io/wechat-formatting/"
                     dangerouslySetInnerHTML={{
                       __html: parseHtml,
                     }}

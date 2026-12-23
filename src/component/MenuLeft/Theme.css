@@ -33,7 +33,21 @@
   color: var(--nice-nav-cta);
 }
 .nice-overlay-theme .ant-dropdown-menu {
-  min-width: 180px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 280px;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+}
+.nice-overlay-theme .ant-dropdown-menu-item-divider,
+.nice-overlay-theme .nice-themeselect-menu-item {
+  grid-column: 1 / -1;
+}
+.nice-overlay-theme .nice-themeselect-theme-item {
+  padding: 8px 8px 8px 6px;
+}
+.nice-overlay-theme .nice-themeselect-theme-item-name {
+  margin-right: 6px;
 }
 .nice-themeselect-icon {
   width: 18px;

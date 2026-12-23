@@ -73,14 +73,7 @@ class AliOSS extends Component {
           />
         </Form.Item>
         <Form.Item label="提示" style={style.formItem}>
-          <span>配置后请在右上角进行切换，</span>
-          <a
-            rel="noopener noreferrer"
-            target="_blank"
-            href="https://preview.mdnice.com/article/developer/aliyun-image-hosting/"
-          >
-            阿里云图床配置文档
-          </a>
+          <span>填写阿里云配置后，在右上角切换到阿里云图床。</span>
         </Form.Item>
       </Form>
     );

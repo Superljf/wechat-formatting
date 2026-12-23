@@ -1,6 +1,6 @@
 # 公众号 Markdown 排版（完整说明）
 
-官网：https://wechat.jeffjade.com/
+官网：https://superljf.github.io/wechat-formatting/
 
 公众号 Markdown 排版是免费的浏览器端 Markdown 编辑器，用于把 Markdown 转成适合微信公众号、知乎、稀土掘金的排版。用户在左侧编写 Markdown，右侧实时预览，再一键复制到对应平台的后台编辑器。
 
@@ -9,7 +9,6 @@
 - 这是网页工具，不是微信、腾讯、知乎或掘金的官方产品。
 - 不收费，不强制注册；文稿默认存在浏览器本地。
 - 推荐 Chrome、Arc、Edge、Safari 等现代浏览器。手机可以打开，但完整编辑体验按桌面设计。
-- 不要与名为 Wealth Tracker 的理财应用混淆。
 
 ## 主要功能
 
@@ -22,7 +21,7 @@
 
 ## 把 Markdown 复制到微信公众号
 
-1. 打开 https://wechat.jeffjade.com/
+1. 打开 https://superljf.github.io/wechat-formatting/
 2. 在左侧撰写或粘贴 Markdown，也可导入 .md 文件
 3. 在右侧预览，并用顶部菜单切换主题或代码高亮
 4. 点击复制，粘贴到微信公众号后台图文编辑器
@@ -31,17 +30,14 @@
 
 ## 页面
 
-- 编辑器：https://wechat.jeffjade.com/
-- 使用指南：https://wechat.jeffjade.com/guide.html
-- 常见问题：https://wechat.jeffjade.com/faq.html
-- 关于：https://wechat.jeffjade.com/about.html
+- 编辑器：https://superljf.github.io/wechat-formatting/
+- 使用指南：https://superljf.github.io/wechat-formatting/guide.html
+- 常见问题：https://superljf.github.io/wechat-formatting/faq.html
 
-## 作者与来源
+## 来源
 
-- 维护者：nicejade（晚晴幽草轩）https://www.jeffjade.com/
-- 源码：https://github.com/nicejade/markdown-nice
-- 上游：fork 自 https://github.com/mdnice/markdown-nice
-- 相关站点：https://www.niceshare.site/ 、https://www.lovejade.cn/
+- 源码：https://github.com/Superljf/wechat-formatting
+- 基于开源项目 markdown-nice 修改，遵循 GPL-3.0
 
 ## 常见问题（摘要）
 
