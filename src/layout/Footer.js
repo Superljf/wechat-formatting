@@ -76,7 +76,8 @@ class Footer extends Component {
       </Menu>
     );
 
-    const {content, themeList} = this.props.content;
+    const {themeList} = this.props.content;
+    const content = this.props.content.content || "";
     const {templateNum} = this.props.navbar;
     const {isPasteHtmlChecked} = this.props.footer;
 

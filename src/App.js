@@ -13,8 +13,8 @@ import MobilePaneBar from "./layout/MobilePaneBar";
 import EditorMenu from "./layout/EditorMenu";
 import PaneSplitter from "./component/PaneSplitter/PaneSplitter";
 import SearchBox from "./component/SearchBox";
-import TEMPLATE from "./template/index";
 import {version} from "../package.json";
+import {isDefaultSample} from "./store/content";
 
 import "./App.css";
 import "./utils/mdMirror.css";
@@ -182,8 +182,8 @@ class App extends Component {
   };
 
   setEditorContent = () => {
-    const content = window.localStorage.getItem("editor-content") || TEMPLATE.content;
-    this.props.content.setContent(content);
+    const saved = window.localStorage.getItem("editor-content");
+    this.props.content.setContent(saved == null || isDefaultSample(saved) ? "" : saved);
   };
 
   setCurrentIndex(index) {
@@ -231,6 +231,7 @@ class App extends Component {
     markdownEditor.setOption("theme", "md-mirror");
     markdownEditor.setOption("mode", "markdown");
     markdownEditor.setOption("lineNumbers", false);
+    markdownEditor.setOption("placeholder", "请在这里输入或者复制你的内容");
     markdownEditor.refresh();
   };
 
@@ -449,7 +450,7 @@ class App extends Component {
     const hideEditPane = isMobile ? mobilePane !== "edit" : !isEditAreaOpen;
     const hidePreviewPane = isImmersiveEditing || (isMobile ? mobilePane !== "preview" : !isPreviewAreaOpen);
 
-    const parseHtml = markdownParser.render(this.props.content.content);
+    const parseHtml = markdownParser.render(this.props.content.content || "");
 
     const mdEditingClass = classnames({
       "nice-md-editing": !isImmersiveEditing,
@@ -498,6 +499,7 @@ class App extends Component {
                     mode: "markdown",
                     lineWrapping: true,
                     lineNumbers: false,
+                    placeholder: "请在这里输入或者复制你的内容",
                     extraKeys: {
                       ...bindHotkeys(this.props.content, this.props.dialog),
                       Tab: betterTab,

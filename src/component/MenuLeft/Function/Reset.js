@@ -17,7 +17,7 @@ class Reset extends Component {
       okType: "danger",
       cancelText: "取消",
       onOk: () => {
-        this.props.content.setContent(TEMPLATE.content);
+        this.props.content.setContent("");
         this.props.content.setStyle(TEMPLATE.normal);
         this.props.navbar.setTemplateNum(0);
         message.success("重置成功！");

@@ -113,6 +113,7 @@ export default defineConfig(({mode}) => {
         "codemirror/mode/xml/xml",
         "codemirror/mode/markdown/markdown",
         "codemirror/addon/search/searchcursor",
+        "codemirror/addon/display/placeholder",
         "codemirror/keymap/sublime",
       ],
       esbuildOptions: {

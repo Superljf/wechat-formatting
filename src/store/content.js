@@ -38,9 +38,18 @@ class Content {
 
 const store = new Content();
 
-// 如果为空先把数据放进去
-if (!window.localStorage.getItem(CONTENT)) {
-  window.localStorage.setItem(CONTENT, TEMPLATE.content);
+const normalizeContent = (text) => (text || "").replace(/\r\n/g, "\n");
+export const isDefaultSample = (text) => {
+  const normalized = normalizeContent(text);
+  return (
+    normalized === normalizeContent(TEMPLATE.content) ||
+    (normalized.indexOf("请阅读下方文本熟悉工具使用方法") !== -1 && normalized.indexOf("demo-cover.svg") !== -1)
+  );
+};
+const savedContent = window.localStorage.getItem(CONTENT);
+// 旧版会写入默认示例，现在改为空白编辑器
+if (savedContent == null || isDefaultSample(savedContent)) {
+  window.localStorage.setItem(CONTENT, "");
 }
 if (!window.localStorage.getItem(THEME_LIST)) {
   window.localStorage.setItem(
@@ -57,6 +66,6 @@ addStyleLabel(STYLE_LABELS);
 // 初始化整体主题
 replaceStyle(BASIC_THEME_ID, TEMPLATE.basic);
 
-store.content = window.localStorage.getItem(CONTENT);
+store.content = window.localStorage.getItem(CONTENT) || "";
 
 export default store;

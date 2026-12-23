@@ -1,5 +1,6 @@
 import CodeMirror from "codemirror";
 import "codemirror/addon/search/searchcursor";
+import "codemirror/addon/display/placeholder";
 import "codemirror/keymap/sublime";
 import "codemirror/mode/meta";
 import "codemirror/mode/xml/xml";
