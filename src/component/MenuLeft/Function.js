@@ -4,6 +4,8 @@ import {Menu, Dropdown} from "antd";
 import Reset from "./Function/Reset";
 import Search from "./Function/Search";
 import SitDown from "./Function/SitDown";
+import CopyZhihu from "./Function/CopyZhihu";
+import CopyJuejin from "./Function/CopyJuejin";
 
 import "./common.css";
 
@@ -20,6 +22,15 @@ const menu = (
 
     <Menu.Item>
       <SitDown />
+    </Menu.Item>
+
+    <Menu.Divider />
+
+    <Menu.Item>
+      <CopyZhihu />
+    </Menu.Item>
+    <Menu.Item>
+      <CopyJuejin />
     </Menu.Item>
   </Menu>
 );

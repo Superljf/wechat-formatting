@@ -181,3 +181,39 @@ export const copyWechatHtml = () => {
   message.success("已复制，请到微信公众平台粘贴");
   return true;
 };
+
+export const copyZhihuHtml = () => {
+  const layout = document.getElementById(LAYOUT_ID);
+  if (!layout) {
+    message.error("复制失败，请稍后重试");
+    return false;
+  }
+  const html = layout.innerHTML;
+  solveZhihuMath();
+  const res = solveHtml();
+  copySafari(res);
+  message.success("已复制，请到知乎粘贴");
+  layout.innerHTML = html;
+  return true;
+};
+
+export const copyJuejinHtml = () => {
+  const layout = document.getElementById(LAYOUT_ID);
+  if (!layout) {
+    message.error("复制失败，请稍后重试");
+    return false;
+  }
+  const html = layout.innerHTML;
+  solveJuejinMath();
+  addJuejinSuffix();
+  let res = solveHtml();
+  res = solveJuejinCode(res);
+  copySafari(res);
+  if (res.length > 60000) {
+    message.error("超过 60000 字符，无法上传稀土掘金");
+  } else {
+    message.success("已复制，请到稀土掘金粘贴");
+  }
+  layout.innerHTML = html;
+  return true;
+};

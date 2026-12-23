@@ -1,0 +1,61 @@
+.nice-mobile-pane-bar {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .nice-mobile-pane-bar {
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    height: 52px;
+    margin: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    padding: 4px;
+    border: none;
+    border-radius: 16px;
+    background: #f3f6f4;
+    box-shadow: 0 8px 24px rgba(22, 56, 47, 0.08), 0 1px 2px rgba(22, 56, 47, 0.04);
+    z-index: 3;
+  }
+
+  .nice-mobile-pane-btn {
+    flex: 1;
+    margin: 0;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--nice-nav-muted);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .nice-mobile-pane-btn:focus {
+    outline: none;
+  }
+
+  .nice-mobile-pane-btn:focus-visible {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--nice-nav-cta);
+  }
+
+  .nice-mobile-pane-btn.is-active {
+    background: #fff;
+    color: var(--nice-nav-cta);
+    box-shadow: 0 1px 3px rgba(22, 56, 47, 0.12), 0 4px 10px rgba(22, 56, 47, 0.06);
+  }
+
+  .nice-mobile-pane-btn.is-active:focus-visible {
+    box-shadow: 0 1px 3px rgba(22, 56, 47, 0.12), 0 4px 10px rgba(22, 56, 47, 0.06), 0 0 0 2px #fff,
+      0 0 0 4px var(--nice-nav-cta);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nice-mobile-pane-btn {
+    transition: none;
+  }
+}

@@ -17,6 +17,28 @@ import "./Navbar.css";
 
 const MOBILE_NAV_QUERY = "(max-width: 767px)";
 
+function CopyIcon({size}) {
+  return (
+    <svg
+      className="nice-navbar-copy-icon"
+      viewBox="0 0 16 16"
+      width={size}
+      height={size}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="5.25" y="5.25" width="7.5" height="8.25" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path
+        d="M3.5 10.75H3.25A1.75 1.75 0 0 1 1.5 9V3.75A1.75 1.75 0 0 1 3.25 2h5A1.75 1.75 0 0 1 10 3.75V4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 @inject("view")
 @observer
 class Navbar extends Component {
@@ -94,24 +116,47 @@ class Navbar extends Component {
               {title}
             </h1>
           )}
-          <button
-            ref={(node) => {
-              this.toggleRef = node;
-            }}
-            type="button"
-            className={toggleClass}
-            aria-label={isMobileNavOpen ? "关闭菜单" : "打开菜单"}
-            aria-expanded={isMobileNavOpen}
-            aria-controls="nice-navbar-collapse"
-            onClick={this.toggleMobileNav}
-          >
-            <span className="nice-navbar-toggle-box" aria-hidden="true">
-              <span className="nice-navbar-toggle-bar" />
-              <span className="nice-navbar-toggle-bar" />
-              <span className="nice-navbar-toggle-bar" />
-            </span>
-          </button>
+          <div className="nice-navbar-mobile-actions">
+            <button
+              id="nice-navbar-copy-mobile"
+              type="button"
+              className="nice-navbar-copy nice-navbar-copy-mobile"
+              aria-label="复制到微信公众号"
+              onClick={this.copyWechat}
+            >
+              <CopyIcon size={12} />
+              复制
+            </button>
+            <button
+              ref={(node) => {
+                this.toggleRef = node;
+              }}
+              type="button"
+              className={toggleClass}
+              aria-label={isMobileNavOpen ? "关闭菜单" : "打开菜单"}
+              aria-expanded={isMobileNavOpen}
+              aria-controls="nice-navbar-collapse"
+              onClick={this.toggleMobileNav}
+            >
+              <span className="nice-navbar-toggle-box" aria-hidden="true">
+                <span className="nice-navbar-toggle-bar" />
+                <span className="nice-navbar-toggle-bar" />
+                <span className="nice-navbar-toggle-bar" />
+              </span>
+            </button>
+          </div>
           <div id="nice-navbar-collapse" className={collapseClass}>
+            <div className="nice-navbar-drawer-head">
+              <span className="nice-navbar-drawer-title">菜单</span>
+              <button
+                type="button"
+                className="nice-navbar-drawer-close"
+                aria-label="关闭菜单"
+                onClick={() => this.closeMobileNav({restoreFocus: true})}
+              >
+                ×
+              </button>
+            </div>
             <nav className="nice-left-nav" aria-label="编辑器菜单">
               <File />
               <Pattern />
@@ -126,36 +171,11 @@ class Navbar extends Component {
               <button
                 id="nice-navbar-copy"
                 type="button"
-                className="nice-navbar-copy"
+                className="nice-navbar-copy nice-navbar-copy-desktop"
                 aria-label="复制到微信公众号"
                 onClick={this.copyWechat}
               >
-                <svg
-                  className="nice-navbar-copy-icon"
-                  viewBox="0 0 16 16"
-                  width="14"
-                  height="14"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <rect
-                    x="5.25"
-                    y="5.25"
-                    width="7.5"
-                    height="8.25"
-                    rx="1.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                  />
-                  <path
-                    d="M3.5 10.75H3.25A1.75 1.75 0 0 1 1.5 9V3.75A1.75 1.75 0 0 1 3.25 2h5A1.75 1.75 0 0 1 10 3.75V4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <CopyIcon size={14} />
                 复制
               </button>
             </div>

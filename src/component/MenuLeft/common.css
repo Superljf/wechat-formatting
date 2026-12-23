@@ -181,4 +181,13 @@
     align-items: center;
     line-height: 22px;
   }
+
+  .nice-overlay {
+    max-width: calc(100vw - 16px);
+  }
+
+  .nice-overlay .ant-dropdown-menu,
+  .nice-overlay ul {
+    max-width: calc(100vw - 16px);
+  }
 }

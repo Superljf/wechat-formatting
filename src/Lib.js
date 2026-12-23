@@ -1,6 +1,5 @@
 import React, {Component} from "react";
 import PropTypes from "prop-types";
-import {Result} from "antd";
 import {Provider} from "mobx-react";
 
 import "./index.css";
@@ -15,9 +14,7 @@ import dialog from "./store/dialog";
 import imageHosting from "./store/imageHosting";
 import view from "./store/view";
 
-import {isPC} from "./utils/helper";
 import appContext from "./utils/appContext";
-import SvgIcon from "./icon";
 import {buildWeChatHtml, solveZhihuMath, solveHtml} from "./utils/converter";
 import {LAYOUT_ID} from "./utils/constant";
 
@@ -70,38 +67,23 @@ class Lib extends Component {
         imageHosting={imageHosting}
         view={view}
       >
-        {isPC() ? (
-          <appContext.Provider value={appCtx}>
-            <App
-              defaultText={defaultText}
-              onTextChange={onTextChange}
-              onTextBlur={onTextBlur}
-              onTextFocus={onTextFocus}
-              onStyleChange={onStyleChange}
-              onStyleBlur={onStyleBlur}
-              onStyleFocus={onStyleFocus}
-              useImageHosting={useImageHosting}
-              token={token}
-            />
-          </appContext.Provider>
-        ) : (
-          <Result
-            icon={<SvgIcon name="smile" style={style.svgIcon} />}
-            title="请使用电脑💻设备打开"
-            subTitle="Markdown 在线编辑器 | 公众号内容排版工具：致力于微信公众号、知乎、稀土掘金等平台发文更容易。"
+        <appContext.Provider value={appCtx}>
+          <App
+            defaultText={defaultText}
+            onTextChange={onTextChange}
+            onTextBlur={onTextBlur}
+            onTextFocus={onTextFocus}
+            onStyleChange={onStyleChange}
+            onStyleBlur={onStyleBlur}
+            onStyleFocus={onStyleFocus}
+            useImageHosting={useImageHosting}
+            token={token}
           />
-        )}
+        </appContext.Provider>
       </Provider>
     );
   }
 }
-
-const style = {
-  svgIcon: {
-    width: "72px",
-    height: "72px",
-  },
-};
 
 Lib.defaultProps = {
   defaultTitle: "",

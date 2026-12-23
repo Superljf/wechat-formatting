@@ -31,6 +31,18 @@
   width: 160px;
 }
 
+@media screen and (max-width: 767px) {
+  .mdnice-searchbox {
+    right: 8px;
+    top: 8px;
+    max-width: calc(100% - 16px);
+  }
+
+  .mdnice-searchbox div input {
+    width: 110px;
+  }
+}
+
 .mdnice-searchbox .searchbox-button {
   background-color: white;
   outline: none;

@@ -7,6 +7,8 @@ class View {
 
   @observable isImmersiveEditing = false;
 
+  @observable mobilePane = "edit";
+
   @action
   setEditAreaOpen = (isEditAreaOpen) => {
     this.isEditAreaOpen = isEditAreaOpen;
@@ -20,6 +22,11 @@ class View {
   @action
   setImmersiveEditing = (isImmersiveEditing) => {
     this.isImmersiveEditing = isImmersiveEditing;
+  };
+
+  @action
+  setMobilePane = (mobilePane) => {
+    this.mobilePane = mobilePane;
   };
 }
 

@@ -9,7 +9,7 @@ import throttle from "lodash.throttle";
 import Dialog from "./layout/Dialog";
 import Navbar from "./layout/Navbar";
 import Footer from "./layout/Footer";
-import Sidebar from "./layout/Sidebar";
+import MobilePaneBar from "./layout/MobilePaneBar";
 import EditorMenu from "./layout/EditorMenu";
 import PaneSplitter from "./component/PaneSplitter/PaneSplitter";
 import SearchBox from "./component/SearchBox";
@@ -64,6 +64,7 @@ class App extends Component {
       focus: false,
       paneSizes: loadPaneSizes(),
       draggingSplitter: null,
+      isMobile: typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
     };
     this.paneDrag = null;
     this.textContainer = null;
@@ -74,6 +75,7 @@ class App extends Component {
     document.addEventListener("webkitfullscreenchange", this.solveScreenChange);
     document.addEventListener("mozfullscreenchange", this.solveScreenChange);
     document.addEventListener("MSFullscreenChange", this.solveScreenChange);
+    window.addEventListener("resize", this.handleViewportChange);
     try {
       window.MathJax = {
         tex: {
@@ -127,6 +129,7 @@ class App extends Component {
     document.removeEventListener("webkitfullscreenchange", this.solveScreenChange);
     document.removeEventListener("mozfullscreenchange", this.solveScreenChange);
     document.removeEventListener("MSFullscreenChange", this.solveScreenChange);
+    window.removeEventListener("resize", this.handleViewportChange);
     this.stopPaneDrag();
     if (this.editorOptionTimer) {
       window.clearTimeout(this.editorOptionTimer);
@@ -205,6 +208,17 @@ class App extends Component {
       maxWidth: "none",
       minWidth: 0,
     };
+  };
+
+  handleViewportChange = () => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    if (isMobile !== this.state.isMobile) {
+      this.setState({isMobile}, this.refreshPaneEditors);
+    }
+  };
+
+  handleMobilePaneChange = () => {
+    this.refreshPaneEditors();
   };
 
   applyMarkdownEditorOptions = () => {
@@ -426,30 +440,30 @@ class App extends Component {
   }
 
   render() {
-    const {previewType} = this.props.navbar;
-    const {isEditAreaOpen, isPreviewAreaOpen, isImmersiveEditing} = this.props.view;
+    const {isEditAreaOpen, isPreviewAreaOpen, isImmersiveEditing, mobilePane} = this.props.view;
     const {isSearchOpen} = this.props.dialog;
+    const {isMobile} = this.state;
     const visibleKeys = getVisiblePaneKeys(this.props.view);
     const paneSizes = normalizePaneSizes(this.state.paneSizes, visibleKeys);
-    const showSplitter = !isImmersiveEditing && isEditAreaOpen && isPreviewAreaOpen;
+    const showSplitter = !isMobile && !isImmersiveEditing && isEditAreaOpen && isPreviewAreaOpen;
+    const hideEditPane = isMobile ? mobilePane !== "edit" : !isEditAreaOpen;
+    const hidePreviewPane = isImmersiveEditing || (isMobile ? mobilePane !== "preview" : !isPreviewAreaOpen);
 
     const parseHtml = markdownParser.render(this.props.content.content);
 
     const mdEditingClass = classnames({
       "nice-md-editing": !isImmersiveEditing,
       "nice-md-editing-immersive": isImmersiveEditing,
-      "nice-md-editing-hide": !isEditAreaOpen,
+      "nice-md-editing-hide": hideEditPane,
     });
 
     const richTextClass = classnames({
       "nice-marked-text": true,
-      "nice-marked-text-pc": previewType === "pc",
-      "nice-marked-text-hide": isImmersiveEditing || !isPreviewAreaOpen,
+      "nice-marked-text-hide": hidePreviewPane,
     });
 
     const richTextBoxClass = classnames({
       "nice-wx-box": true,
-      "nice-wx-box-pc": previewType === "pc",
     });
 
     const textContainerClass = classnames({
@@ -471,7 +485,7 @@ class App extends Component {
               <div
                 id="nice-md-editor"
                 className={mdEditingClass}
-                style={isImmersiveEditing ? undefined : this.getPaneStyle("edit", visibleKeys, paneSizes)}
+                style={isImmersiveEditing || isMobile ? undefined : this.getPaneStyle("edit", visibleKeys, paneSizes)}
                 onMouseOver={(e) => this.setCurrentIndex(1, e)}
               >
                 {isSearchOpen && <SearchBox />}
@@ -508,10 +522,9 @@ class App extends Component {
               <div
                 id="nice-rich-text"
                 className={richTextClass}
-                style={this.getPaneStyle("preview", visibleKeys, paneSizes)}
+                style={isMobile ? undefined : this.getPaneStyle("preview", visibleKeys, paneSizes)}
                 onMouseOver={(e) => this.setCurrentIndex(2, e)}
               >
-                <Sidebar />
                 <div
                   id={BOX_ID}
                   className={richTextBoxClass}
@@ -537,6 +550,7 @@ class App extends Component {
               <Dialog />
               <EditorMenu />
             </div>
+            {isMobile && !isImmersiveEditing ? <MobilePaneBar onPaneChange={this.handleMobilePaneChange} /> : null}
             <Footer />
           </div>
         )}
