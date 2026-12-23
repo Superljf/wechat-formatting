@@ -1,6 +1,7 @@
 import React, {Component} from "react";
 import {observer, inject} from "mobx-react";
 import classnames from "classnames";
+import {Modal, message} from "antd";
 
 import File from "../component/MenuLeft/File";
 import Pattern from "../component/MenuLeft/Pattern";
@@ -40,6 +41,7 @@ function CopyIcon({size}) {
 }
 
 @inject("view")
+@inject("content")
 @observer
 class Navbar extends Component {
   constructor(props) {
@@ -92,6 +94,29 @@ class Navbar extends Component {
     this.closeMobileNav();
   };
 
+  clearContent = () => {
+    const current = this.props.content.content || "";
+    if (!current) {
+      message.info("当前没有内容");
+      return;
+    }
+    Modal.confirm({
+      title: "清除全部内容？",
+      content: "清除后无法恢复",
+      okText: "清除",
+      okType: "danger",
+      cancelText: "取消",
+      onOk: () => {
+        this.props.content.setContent("");
+        const {markdownEditor} = this.props.content;
+        if (markdownEditor) {
+          markdownEditor.setValue("");
+        }
+        message.success("已清除");
+      },
+    });
+  };
+
   render() {
     const {title, token} = this.props;
     const {isImmersiveEditing} = this.props.view;
@@ -117,6 +142,15 @@ class Navbar extends Component {
             </h1>
           )}
           <div className="nice-navbar-mobile-actions">
+            <button
+              id="nice-navbar-clear-mobile"
+              type="button"
+              className="nice-navbar-clear-mobile"
+              aria-label="清除全部内容"
+              onClick={this.clearContent}
+            >
+              清除
+            </button>
             <button
               id="nice-navbar-copy-mobile"
               type="button"

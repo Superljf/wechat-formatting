@@ -126,6 +126,10 @@
   display: none;
 }
 
+.nice-navbar-clear-mobile {
+  display: none;
+}
+
 .nice-navbar-backdrop {
   display: none;
 }
@@ -197,6 +201,38 @@
     font-weight: 600;
     letter-spacing: 0.02em;
     box-shadow: 0 1px 2px rgba(24, 138, 84, 0.16), 0 4px 10px rgba(24, 138, 84, 0.14);
+  }
+
+  .nice-navbar-clear-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--nice-nav-muted);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nice-navbar-clear-mobile:hover,
+  .nice-navbar-clear-mobile:active {
+    background: var(--nice-nav-hover);
+    color: var(--nice-nav-fg);
+  }
+
+  .nice-navbar-clear-mobile:focus {
+    outline: none;
+  }
+
+  .nice-navbar-clear-mobile:focus-visible {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--nice-nav-cta);
   }
 
   .nice-navbar-copy-desktop {
