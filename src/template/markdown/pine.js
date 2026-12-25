@@ -21,45 +21,56 @@ export default `/* 松绿：干净现代排版 */
 #nice h4,
 #nice h5,
 #nice h6 {
-  color: #14532d;
   font-weight: 700;
   line-height: 1.4;
+  color: #14532d;
 }
 
 #nice h1 {
-  font-size: 24px;
-  margin: 1.4em 0 0.7em;
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid #d1fae5;
+  margin: 1.6em 0 0.8em;
+  text-align: center;
+  font-size: 22px;
+}
+
+#nice h1 .content {
+  display: inline-block;
+  padding: 4px 16px;
+  color: #ffffff;
+  background: #0f766e;
+  border-radius: 999px;
 }
 
 #nice h2 {
-  font-size: 20px;
-  margin: 1.5em 0 0.6em;
-  padding-left: 10px;
-  border-left: 3px solid #0f766e;
+  margin: 1.6em 0 0.7em;
+  font-size: 18px;
+}
+
+#nice h2 .content {
+  display: inline-block;
+  padding: 3px 10px 3px 12px;
+  color: #0f766e;
+  background: #ecfdf5;
+  border-left: 4px solid #0f766e;
 }
 
 #nice h3 {
-  font-size: 18px;
   margin: 1.3em 0 0.5em;
+  font-size: 17px;
+}
+
+#nice h3 .content {
+  display: inline-block;
+  padding-bottom: 2px;
   color: #0f766e;
+  border-bottom: 2px solid #99f6e4;
 }
 
 #nice h4,
 #nice h5,
 #nice h6 {
-  font-size: 16px;
   margin: 1.1em 0 0.4em;
-}
-
-#nice h1 .content,
-#nice h2 .content,
-#nice h3 .content,
-#nice h4 .content,
-#nice h5 .content,
-#nice h6 .content {
-  color: inherit;
+  font-size: 16px;
+  color: #115e59;
 }
 
 #nice ul,

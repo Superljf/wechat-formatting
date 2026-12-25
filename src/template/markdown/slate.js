@@ -21,45 +21,56 @@ export default `/* 墨灰：干净现代排版 */
 #nice h4,
 #nice h5,
 #nice h6 {
-  color: #0f172a;
   font-weight: 700;
   line-height: 1.4;
+  color: #0f172a;
 }
 
 #nice h1 {
-  font-size: 24px;
-  margin: 1.4em 0 0.7em;
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid #e2e8f0;
+  margin: 1.6em 0 0.8em;
+  text-align: center;
+  font-size: 22px;
+}
+
+#nice h1 .content {
+  display: inline-block;
+  padding: 0 18px;
+  color: #0f172a;
+  border-left: 1px solid #94a3b8;
+  border-right: 1px solid #94a3b8;
 }
 
 #nice h2 {
-  font-size: 20px;
-  margin: 1.5em 0 0.6em;
-  padding-left: 10px;
-  border-left: 3px solid #475569;
+  margin: 1.6em 0 0.7em;
+  text-align: center;
+  font-size: 18px;
+}
+
+#nice h2 .content {
+  display: inline-block;
+  padding-bottom: 6px;
+  color: #0f172a;
+  border-bottom: 2px solid #475569;
 }
 
 #nice h3 {
-  font-size: 18px;
   margin: 1.3em 0 0.5em;
-  color: #475569;
+  font-size: 17px;
+}
+
+#nice h3 .content {
+  display: inline-block;
+  padding: 0 8px;
+  color: #334155;
+  background: #f1f5f9;
 }
 
 #nice h4,
 #nice h5,
 #nice h6 {
-  font-size: 16px;
   margin: 1.1em 0 0.4em;
-}
-
-#nice h1 .content,
-#nice h2 .content,
-#nice h3 .content,
-#nice h4 .content,
-#nice h5 .content,
-#nice h6 .content {
-  color: inherit;
+  font-size: 16px;
+  color: #475569;
 }
 
 #nice ul,

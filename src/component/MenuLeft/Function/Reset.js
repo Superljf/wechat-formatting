@@ -19,7 +19,9 @@ class Reset extends Component {
       onOk: () => {
         this.props.content.setContent("");
         this.props.content.setStyle(TEMPLATE.normal);
-        this.props.navbar.setTemplateNum(0);
+        const themeList = this.props.content.themeList || [];
+        const normalIndex = themeList.findIndex((item) => item.themeId === "normal");
+        this.props.navbar.setTemplateNum(normalIndex >= 0 ? normalIndex : 0);
         message.success("重置成功！");
       },
       onCancel() {},

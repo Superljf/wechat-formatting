@@ -21,45 +21,57 @@ export default `/* 石墨：干净现代排版 */
 #nice h4,
 #nice h5,
 #nice h6 {
-  color: #111827;
   font-weight: 700;
   line-height: 1.4;
+  color: #111827;
 }
 
 #nice h1 {
+  margin: 1.6em 0 0.8em;
   font-size: 24px;
-  margin: 1.4em 0 0.7em;
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+#nice h1 .content {
+  display: inline-block;
+  padding: 0 8px 6px;
+  border-bottom: 1px solid #111827;
+  color: #111827;
 }
 
 #nice h2 {
-  font-size: 20px;
-  margin: 1.5em 0 0.6em;
-  padding-left: 10px;
-  border-left: 3px solid #111827;
+  margin: 1.6em 0 0.7em;
+  padding-bottom: 6px;
+  font-size: 18px;
+  border-bottom: 1px solid #111827;
+}
+
+#nice h2 .content {
+  display: inline-block;
+  padding-bottom: 4px;
+  color: #111827;
+  border-bottom: 2px solid #111827;
 }
 
 #nice h3 {
-  font-size: 18px;
   margin: 1.3em 0 0.5em;
+  font-size: 17px;
+}
+
+#nice h3 .content {
+  display: inline-block;
+  padding-bottom: 2px;
   color: #111827;
+  border-bottom: 1px solid #9ca3af;
 }
 
 #nice h4,
 #nice h5,
 #nice h6 {
-  font-size: 16px;
   margin: 1.1em 0 0.4em;
-}
-
-#nice h1 .content,
-#nice h2 .content,
-#nice h3 .content,
-#nice h4 .content,
-#nice h5 .content,
-#nice h6 .content {
-  color: inherit;
+  font-size: 16px;
+  color: #374151;
 }
 
 #nice ul,

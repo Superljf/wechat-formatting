@@ -21,45 +21,52 @@ export default `/* 素笺：干净现代排版 */
 #nice h4,
 #nice h5,
 #nice h6 {
-  color: #18181b;
   font-weight: 700;
   line-height: 1.4;
+  color: #18181b;
 }
 
 #nice h1 {
-  font-size: 24px;
-  margin: 1.4em 0 0.7em;
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid #e4e4e7;
+  margin: 1.6em 0 0.8em;
+  font-size: 22px;
+}
+
+#nice h1 .content {
+  display: inline-block;
+  padding-bottom: 6px;
+  color: #18181b;
+  border-bottom: 1px solid #18181b;
 }
 
 #nice h2 {
-  font-size: 20px;
-  margin: 1.5em 0 0.6em;
-  padding-left: 10px;
-  border-left: 3px solid #3f3f46;
+  margin: 1.6em 0 0.7em;
+  font-size: 18px;
+}
+
+#nice h2 .content {
+  display: inline-block;
+  padding: 0 2px 4px;
+  color: #18181b;
+  border-bottom: 3px double #18181b;
 }
 
 #nice h3 {
-  font-size: 18px;
   margin: 1.3em 0 0.5em;
+  font-size: 17px;
+}
+
+#nice h3 .content {
+  display: inline-block;
   color: #3f3f46;
+  border-bottom: 1px solid #a1a1aa;
 }
 
 #nice h4,
 #nice h5,
 #nice h6 {
-  font-size: 16px;
   margin: 1.1em 0 0.4em;
-}
-
-#nice h1 .content,
-#nice h2 .content,
-#nice h3 .content,
-#nice h4 .content,
-#nice h5 .content,
-#nice h6 .content {
-  color: inherit;
+  font-size: 16px;
+  color: #52525b;
 }
 
 #nice ul,

@@ -232,6 +232,12 @@ export default [
     updateTime: "2020-11-21T23:11:44.000+0800",
   },
   {
+    themeId: "clay",
+    name: "暖砂",
+    css: clay,
+    isNew: true,
+  },
+  {
     themeId: "graphite",
     name: "石墨",
     css: graphite,
@@ -253,12 +259,6 @@ export default [
     themeId: "slate",
     name: "墨灰",
     css: slate,
-    isNew: true,
-  },
-  {
-    themeId: "clay",
-    name: "暖砂",
-    css: clay,
     isNew: true,
   },
   {
