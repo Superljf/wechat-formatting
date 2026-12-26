@@ -2,7 +2,7 @@ export default `/*默认样式，最佳实践*/
 
 /*全局属性*/
 #nice {
-  font-size: 16px;
+  font-size: 15px;
   color: black;
   padding: 0 10px;
   line-height: 1.6;
@@ -11,13 +11,13 @@ export default `/*默认样式，最佳实践*/
   word-break: break-word;
   word-wrap: break-word;
   text-align: left;
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system-font, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
   /* margin-top: -10px; 解决开头空隙过大问题*/
 }
 
 /*段落*/
 #nice p {
-  font-size: 16px;
+  font-size: 15px;
   padding-top: 8px;
   padding-bottom: 8px;
   margin: 0;
@@ -39,16 +39,16 @@ export default `/*默认样式，最佳实践*/
   color: black;
 }
 #nice h1 {
-  font-size: 24px;
+  font-size: 16px;
 }
 #nice h2 {
-  font-size: 22px;
+  font-size: 16px;
 }
 #nice h3 {
-  font-size: 20px;
+  font-size: 16px;
 }
 #nice h4 {
-  font-size: 18px;
+  font-size: 16px;
 }
 #nice h5 {
   font-size: 16px;
@@ -280,7 +280,7 @@ export default `/*默认样式，最佳实践*/
 
 #nice table tr th,
 #nice table tr td {
-  font-size: 16px;
+  font-size: 15px;
   border: 1px solid #ccc;
   padding: 5px 10px;
   text-align: left;
@@ -318,7 +318,7 @@ export default `/*默认样式，最佳实践*/
   font-size: 80%;
   opacity: 0.6;
   line-height: 26px;
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system-font, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
 #nice .footnote-item p {

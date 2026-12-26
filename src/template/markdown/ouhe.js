@@ -2,17 +2,17 @@ export default `/* 藕荷：荷花粉与藕色，取荷花、荷叶与藕片 */
 #nice {
   counter-reset: ouheh2;
   color: #4f4a48;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.85;
   letter-spacing: 0.03em;
   word-break: break-word;
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-family: -apple-system-font, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
 #nice p {
   margin: 0.95em 0;
   color: #4f4a48;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
@@ -30,7 +30,7 @@ export default `/* 藕荷：荷花粉与藕色，取荷花、荷叶与藕片 */
 #nice h1 {
   margin: 1.6em 0 0.9em;
   text-align: center;
-  font-size: 22px;
+  font-size: 16px;
 }
 
 /* 一级标题上方：荷花 */
@@ -68,7 +68,7 @@ export default `/* 藕荷：荷花粉与藕色，取荷花、荷叶与藕片 */
 
 #nice h2 {
   margin: 1.6em 0 0.7em;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 /* 二级标题序号：藕片，带孔 */
@@ -117,7 +117,7 @@ export default `/* 藕荷：荷花粉与藕色，取荷花、荷叶与藕片 */
 
 #nice h3 {
   margin: 1.3em 0 0.5em;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 #nice h3 .prefix {

@@ -2,17 +2,17 @@ export default `/* 敦煌：石青、石绿、朱砂与泥金，取莫高窟壁�
 #nice {
   counter-reset: dunhuangh2;
   color: #3f2f24;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.9;
   letter-spacing: 0.03em;
   word-break: break-word;
-  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-family: -apple-system-font, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
 #nice p {
   margin: 0.95em 0;
   color: #3f2f24;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -30,7 +30,7 @@ export default `/* 敦煌：石青、石绿、朱砂与泥金，取莫高窟壁�
 #nice h1 {
   margin: 1.7em 0 1em;
   text-align: center;
-  font-size: 22px;
+  font-size: 16px;
   letter-spacing: 0.1em;
 }
 
@@ -63,7 +63,7 @@ export default `/* 敦煌：石青、石绿、朱砂与泥金，取莫高窟壁�
 
 #nice h2 {
   margin: 1.7em 0 0.75em;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 #nice h2 .prefix {
@@ -100,7 +100,7 @@ export default `/* 敦煌：石青、石绿、朱砂与泥金，取莫高窟壁�
 
 #nice h3 {
   margin: 1.35em 0 0.5em;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 #nice h3 .prefix {

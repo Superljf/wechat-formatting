@@ -1,18 +1,18 @@
-export default `/* 国风：朱砂红、宋体正文，适合历史与文化稿 */
+export default `/* 国风：朱砂红、公众号默认字体，适合历史与文化稿 */
 #nice {
   counter-reset: guofengh2;
   color: #333333;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 2;
   letter-spacing: 0.04em;
   word-break: break-word;
-  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-family: -apple-system-font, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
 #nice p {
   margin: 0.9em 0;
   color: #333333;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 2;
   text-align: justify;
 }
@@ -26,14 +26,13 @@ export default `/* 国风：朱砂红、宋体正文，适合历史与文化稿 
   font-weight: 700;
   line-height: 1.45;
   color: #8b1e22;
-  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "SimSun", serif;
 }
 
 #nice h1 {
   margin: 1.6em 0 1em;
   padding: 10px 8px;
   text-align: center;
-  font-size: 22px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   border-top: 2px solid #8b1e22;
   border-bottom: 2px solid #8b1e22;
@@ -67,7 +66,7 @@ export default `/* 国风：朱砂红、宋体正文，适合历史与文化稿 
 
 #nice h2 {
   margin: 1.7em 0 0.7em;
-  font-size: 18px;
+  font-size: 16px;
   letter-spacing: 0.08em;
 }
 
@@ -100,7 +99,7 @@ export default `/* 国风：朱砂红、宋体正文，适合历史与文化稿 
 
 #nice h3 {
   margin: 1.4em 0 0.5em;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 #nice h3 .prefix {

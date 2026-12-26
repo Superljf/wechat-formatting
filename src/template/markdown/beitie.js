@@ -2,17 +2,17 @@ export default `/* 碑帖：墨色与界格，取碑额、朱丝栏与拓本 */
 #nice {
   counter-reset: beitieh2;
   color: #222222;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.9;
   letter-spacing: 0.06em;
   word-break: break-word;
-  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-family: -apple-system-font, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
 #nice p {
   margin: 0.95em 0;
   color: #222222;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -31,7 +31,7 @@ export default `/* 碑帖：墨色与界格，取碑额、朱丝栏与拓本 */
   margin: 1.7em 0 1em;
   padding: 10px 8px 8px;
   text-align: center;
-  font-size: 22px;
+  font-size: 16px;
   letter-spacing: 0.18em;
   border-top: 4px solid #111111;
   border-bottom: 1px solid #111111;
@@ -44,7 +44,7 @@ export default `/* 碑帖：墨色与界格，取碑额、朱丝栏与拓本 */
 
 #nice h2 {
   margin: 1.7em 0 0.75em;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 #nice h2 .prefix {
@@ -77,7 +77,7 @@ export default `/* 碑帖：墨色与界格，取碑额、朱丝栏与拓本 */
 
 #nice h3 {
   margin: 1.35em 0 0.5em;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 #nice h3 .content {

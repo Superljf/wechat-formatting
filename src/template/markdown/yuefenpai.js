@@ -2,17 +2,17 @@ export default `/* 月份牌：海派复古，取花边、年月与旧广告色 
 #nice {
   counter-reset: yuefenpaih2;
   color: #3f342c;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.85;
   letter-spacing: 0.03em;
   word-break: break-word;
-  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-family: -apple-system-font, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
 #nice p {
   margin: 0.95em 0;
   color: #3f342c;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
@@ -31,7 +31,7 @@ export default `/* 月份牌：海派复古，取花边、年月与旧广告色 
   margin: 1.7em 0 1em;
   padding: 12px 10px;
   text-align: center;
-  font-size: 22px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   border: 2px solid #c9a36a;
   outline: 1px solid #9c3b4a;
@@ -46,7 +46,7 @@ export default `/* 月份牌：海派复古，取花边、年月与旧广告色 
 
 #nice h2 {
   margin: 1.7em 0 0.75em;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 #nice h2 .prefix {
@@ -83,7 +83,7 @@ export default `/* 月份牌：海派复古，取花边、年月与旧广告色 
 
 #nice h3 {
   margin: 1.35em 0 0.5em;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 #nice h3 .content {

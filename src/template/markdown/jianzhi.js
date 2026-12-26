@@ -2,17 +2,17 @@ export default `/* 剪纸：正红与米白，取窗花、方胜与对称镂空 
 #nice {
   counter-reset: jianzhih2;
   color: #3b2a2a;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.85;
   letter-spacing: 0.03em;
   word-break: break-word;
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-family: -apple-system-font, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
 #nice p {
   margin: 0.95em 0;
   color: #3b2a2a;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
@@ -30,7 +30,7 @@ export default `/* 剪纸：正红与米白，取窗花、方胜与对称镂空 
 #nice h1 {
   margin: 1.7em 0 1em;
   text-align: center;
-  font-size: 22px;
+  font-size: 16px;
   letter-spacing: 0.1em;
 }
 
@@ -63,7 +63,7 @@ export default `/* 剪纸：正红与米白，取窗花、方胜与对称镂空 
 
 #nice h2 {
   margin: 1.7em 0 0.75em;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 #nice h2 .prefix {
@@ -105,7 +105,7 @@ export default `/* 剪纸：正红与米白，取窗花、方胜与对称镂空 
 
 #nice h3 {
   margin: 1.35em 0 0.5em;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 #nice h3 .prefix {
