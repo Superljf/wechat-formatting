@@ -12,6 +12,10 @@ import jianzhi from "../../template/markdown/jianzhi";
 import zhujian from "../../template/markdown/zhujian";
 import yuefenpai from "../../template/markdown/yuefenpai";
 import beitie from "../../template/markdown/beitie";
+import ruyao from "../../template/markdown/ruyao";
+import songban from "../../template/markdown/songban";
+import diancha from "../../template/markdown/diancha";
+import jiangshan from "../../template/markdown/jiangshan";
 
 export default [
   {
@@ -63,6 +67,30 @@ export default [
     isPublic: true,
     createTime: "2020-04-04T12:14:19.000+0800",
     updateTime: "2020-11-21T23:11:44.000+0800",
+  },
+  {
+    themeId: "ruyao",
+    name: "汝窑",
+    css: ruyao,
+    isNew: true,
+  },
+  {
+    themeId: "songban",
+    name: "宋版",
+    css: songban,
+    isNew: true,
+  },
+  {
+    themeId: "diancha",
+    name: "点茶",
+    css: diancha,
+    isNew: true,
+  },
+  {
+    themeId: "jiangshan",
+    name: "江山",
+    css: jiangshan,
+    isNew: true,
   },
   {
     themeId: "guofeng",
