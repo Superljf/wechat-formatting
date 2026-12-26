@@ -101,6 +101,63 @@ export const addJuejinSuffix = () => {
   element.appendChild(suffix);
 };
 
+// 解析标题序号写法：01、1、简1、第1章
+const parseCounterContent = (raw) => {
+  const value = raw.trim().replace(/\s+/g, " ");
+  const withText = value.match(/^(?:"([^"]*)"|'([^']*)')\s+counter\([^)]+\)(?:\s+(?:"([^"]*)"|'([^']*)'))?$/);
+  if (withText) {
+    return {
+      prefix: withText[1] != null ? withText[1] : withText[2] || "",
+      suffix: withText[3] != null ? withText[3] : withText[4] || "",
+      pad: false,
+    };
+  }
+  if (/^counter\([^,)]+,\s*decimal-leading-zero\)$/.test(value)) {
+    return {prefix: "", suffix: "", pad: true};
+  }
+  if (/^counter\([^)]+\)$/.test(value)) {
+    return {prefix: "", suffix: "", pad: false};
+  }
+  return null;
+};
+
+// 公众号不认 CSS counter。juice 复制伪元素时会把 counter(...) 原样写进正文
+const materializeHeadingCounters = (html, css) => {
+  const formats = new Map();
+  const rulePattern = /([^{}]+)\{([^{}]*)\}/g;
+  let match = rulePattern.exec(css);
+  while (match) {
+    const selector = match[1];
+    const body = match[2];
+    if (/\.prefix\s*::?before/i.test(selector) && /counter\s*\(/i.test(body)) {
+      const levelMatch = selector.match(/\bh([1-6])\b/);
+      const contentMatch = body.match(/content\s*:\s*([^;]+)/i);
+      if (levelMatch && contentMatch) {
+        const format = parseCounterContent(contentMatch[1]);
+        if (format) {
+          formats.set(levelMatch[1], format);
+        }
+      }
+    }
+    match = rulePattern.exec(css);
+  }
+  if (!formats.size) {
+    return {html, css};
+  }
+
+  const strippedCss = css.replace(/[^{}]*\.prefix\s*::?before[^{]*\{[^{}]*counter\s*\([^{}]*\}/gi, "");
+  const doc = new DOMParser().parseFromString(`<div id="nice-counter-root">${html}</div>`, "text/html");
+  const root = doc.getElementById("nice-counter-root");
+  formats.forEach((format, level) => {
+    const prefixes = root.querySelectorAll(`h${level} .prefix`);
+    prefixes.forEach((node, index) => {
+      const number = format.pad ? String(index + 1).padStart(2, "0") : String(index + 1);
+      node.textContent = `${format.prefix}${number}${format.suffix}`;
+    });
+  });
+  return {html: root.innerHTML, css: strippedCss};
+};
+
 export const solveHtml = () => {
   const element = document.getElementById(BOX_ID);
 
@@ -119,9 +176,10 @@ export const solveHtml = () => {
   const markdownStyle = document.getElementById(MARKDOWN_THEME_ID).innerText;
   const codeStyle = document.getElementById(CODE_THEME_ID).innerText;
   const fontStyle = document.getElementById(FONT_THEME_ID).innerText;
+  const prepared = materializeHeadingCounters(html, basicStyle + markdownStyle + codeStyle + fontStyle);
   let res = "";
   try {
-    res = juice.inlineContent(html, basicStyle + markdownStyle + codeStyle + fontStyle, {
+    res = juice.inlineContent(prepared.html, prepared.css, {
       inlinePseudoElements: true,
       preserveImportant: true,
     });
