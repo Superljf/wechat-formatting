@@ -101,6 +101,11 @@ class Navbar extends Component {
       return;
     }
     Modal.confirm({
+      className: "nice-mobile-confirm",
+      centered: true,
+      icon: null,
+      width: 300,
+      maskClosable: true,
       title: "清除全部内容？",
       content: "清除后无法恢复",
       okText: "清除",

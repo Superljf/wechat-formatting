@@ -17,6 +17,43 @@
   margin: auto;
 }
 
+/* 顶部透明菜单栏悬浮在内容上方，给滚动区留出顶部间距让内容可从栏底滑过 */
+.nice-text-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(244, 247, 245, 0.96) 0%, rgba(244, 247, 245, 0) 100%);
+  pointer-events: none;
+  z-index: 35;
+}
+
+.nice-text-container .nice-md-editing .cm-s-md-mirror.CodeMirror {
+  padding-top: 0;
+}
+
+.nice-text-container .nice-md-editing .CodeMirror-lines {
+  padding-top: 84px;
+}
+
+.nice-text-container .nice-md-editing .CodeMirror-vscrollbar {
+  top: 76px;
+}
+
+.nice-text-container .nice-marked-text {
+  padding-top: 0;
+}
+
+.nice-text-container .nice-wx-box {
+  padding-top: 84px;
+}
+
+.nice-text-container .nice-wx-box-pc {
+  padding-top: 84px;
+}
+
 .nice-text-container-immersive {
   display: flex;
   flex: 1;
@@ -164,12 +201,12 @@
   }
 
   .nice-marked-text {
-    padding: 8px 8px 8px 4px;
+    padding: 0 8px 8px 4px;
   }
 
   .nice-wx-box {
     width: 100%;
-    padding: 16px 12px;
+    padding: calc(72px + env(safe-area-inset-top)) 12px 16px;
     box-shadow: none;
   }
 
@@ -180,6 +217,14 @@
   .cm-s-md-mirror.CodeMirror {
     padding: 12px;
     font-size: 15px;
+  }
+
+  .nice-text-container .nice-md-editing .cm-s-md-mirror.CodeMirror {
+    padding-top: calc(72px + env(safe-area-inset-top));
+  }
+
+  .nice-text-container .nice-md-editing .CodeMirror-lines {
+    padding-top: 4px;
   }
 }
 

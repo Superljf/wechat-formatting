@@ -100,15 +100,15 @@
 .nice-menu-select {
   height: 34px;
   padding: 0 12px;
-  background: #f3f6f4;
-  border: 1px solid var(--nice-nav-line);
+  border: none;
+  border-radius: 10px;
+  background: rgba(22, 56, 47, 0.06);
 }
 
 .nice-menu-select:hover,
 .nice-menu-select:focus,
 .nice-menu-select.ant-dropdown-open {
-  background: #e7eee9;
-  border-color: rgba(22, 56, 47, 0.16);
+  background: rgba(22, 56, 47, 0.11);
 }
 
 .nice-menu-select-label {
@@ -120,17 +120,27 @@
 .nice-overlay .ant-dropdown-menu,
 .nice-overlay ul {
   min-width: 176px;
-  padding: 6px;
-  border: 1px solid var(--nice-nav-line);
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(22, 56, 47, 0.12);
+  padding: 8px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 40px rgba(22, 56, 47, 0.16), 0 2px 8px rgba(22, 56, 47, 0.06);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nice-overlay .ant-dropdown-menu,
+  .nice-overlay ul {
+    background: rgba(255, 255, 255, 0.84);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
 }
 
 .nice-overlay ul .ant-dropdown-menu-item {
   clear: both;
   margin: 1px 0;
   padding: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--nice-nav-fg);
   font-weight: normal;
   font-size: 14px;

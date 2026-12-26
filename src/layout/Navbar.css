@@ -3,15 +3,42 @@
   display: flex;
   align-items: center;
   flex: none;
-  position: relative;
-  border-bottom: none;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(22, 56, 47, 0.08), 0 1px 2px rgba(22, 56, 47, 0.04);
-  z-index: 2;
-  background: #fff;
-  margin: 8px 12px 0;
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+  z-index: 40;
+  margin: 0;
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+}
+
+/* 使用伪元素承载毛玻璃，避免 backdrop-filter 影响移动端抽屉的 fixed 定位 */
+.nice-navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px rgba(22, 56, 47, 0.1), 0 2px 8px rgba(22, 56, 47, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nice-navbar::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.42) 100%);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+  }
 }
 
 .nice-navbar-inner {
@@ -21,6 +48,13 @@
   height: 60px;
   position: relative;
   z-index: 2;
+}
+
+.nice-navbar .nice-menu-link:hover,
+.nice-navbar .nice-menu-link:focus,
+.nice-navbar .nice-menu-link:active,
+.nice-navbar .nice-menu-link.ant-dropdown-open {
+  background: rgba(22, 56, 47, 0.07);
 }
 
 .nice-navbar-collapse {
@@ -169,11 +203,18 @@
 
 @media screen and (max-width: 767px) {
   .nice-navbar {
+    top: calc(8px + env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
     height: 52px;
-    margin: calc(8px + env(safe-area-inset-top)) 12px 0;
+    margin: 0;
     padding-top: 0;
-    border-radius: 16px;
+    border-radius: 18px;
     z-index: 40;
+  }
+
+  .nice-navbar::before {
+    z-index: 42;
   }
 
   .nice-navbar-inner {
@@ -474,4 +515,96 @@
   .nice-navbar-copy:active {
     transform: none;
   }
+}
+
+/* 移动端清除确认弹窗：居中卡片 + 底部双等宽触控按钮 */
+.nice-mobile-confirm.ant-modal {
+  width: min(300px, calc(100vw - 48px)) !important;
+  max-width: calc(100vw - 48px) !important;
+  top: 0;
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+
+.nice-mobile-confirm .ant-modal-content {
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 20px 50px rgba(22, 56, 47, 0.2), 0 4px 12px rgba(22, 56, 47, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nice-mobile-confirm .ant-modal-content {
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+  }
+}
+
+.nice-mobile-confirm .ant-modal-body {
+  padding: 24px 20px 20px;
+}
+
+.nice-mobile-confirm .ant-modal-confirm-body {
+  text-align: center;
+}
+
+.nice-mobile-confirm .ant-modal-confirm-body .ant-modal-confirm-title {
+  color: var(--nice-nav-fg);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nice-mobile-confirm .ant-modal-confirm-body .ant-modal-confirm-content {
+  margin-top: 8px;
+  margin-left: 0 !important;
+  color: var(--nice-nav-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nice-mobile-confirm .ant-modal-confirm-btns {
+  float: none;
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.nice-mobile-confirm .ant-modal-confirm-btns .ant-btn {
+  flex: 1;
+  height: 44px;
+  margin: 0 !important;
+  padding: 0 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.nice-mobile-confirm .ant-modal-confirm-btns .ant-btn:not(.ant-btn-danger) {
+  background: rgba(22, 56, 47, 0.06);
+  color: var(--nice-nav-fg);
+}
+
+.nice-mobile-confirm .ant-modal-confirm-btns .ant-btn:not(.ant-btn-danger):hover,
+.nice-mobile-confirm .ant-modal-confirm-btns .ant-btn:not(.ant-btn-danger):active {
+  background: rgba(22, 56, 47, 0.11);
+  color: var(--nice-nav-fg);
+}
+
+.nice-mobile-confirm .ant-modal-confirm-btns .ant-btn-danger {
+  background: #ff3b30;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 59, 48, 0.24);
+}
+
+.nice-mobile-confirm .ant-modal-confirm-btns .ant-btn-danger:hover,
+.nice-mobile-confirm .ant-modal-confirm-btns .ant-btn-danger:active {
+  background: #e53228;
+  color: #fff;
 }

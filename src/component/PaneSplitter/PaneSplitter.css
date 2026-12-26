@@ -11,7 +11,7 @@
 .nice-pane-splitter::after {
   content: "";
   position: absolute;
-  top: 0;
+  top: 76px;
   bottom: 0;
   left: 3px;
   width: 2px;
