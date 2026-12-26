@@ -29,37 +29,28 @@ export default `/* 松绿：松针、松果与林间深绿 */
 
 #nice h1 {
   margin: 1.7em 0 1em;
+  padding: 4px 0 8px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.08em;
+  border-bottom: 2px solid #1f4d32;
 }
 
-/* 一级标题上方：松树 */
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 28px;
-  height: 32px;
-  margin: 0 auto 8px;
-  background: #1f4d32;
-  clip-path: polygon(50% 0, 86% 34%, 68% 34%, 96% 64%, 70% 64%, 100% 100%, 0 100%, 30% 64%, 4% 64%, 32% 34%, 14% 34%);
+#nice h1 .prefix {
+  display: inline;
+  margin-right: 6px;
+  color: #1f4d32;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "▲";
 }
 
 #nice h1 .content {
   display: inline;
   color: #1f4d32;
-}
-
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 10px;
-  height: 10px;
-  margin: 10px auto 0;
-  border-radius: 50% 50% 45% 45%;
-  background:
-    radial-gradient(circle at 50% 40%, #c4a06a 0 2px, transparent 2.4px),
-    #8a6238;
 }
 
 #nice h2 {
@@ -88,15 +79,7 @@ export default `/* 松绿：松针、松果与林间深绿 */
 
 /* 二级标题后缀：松针 */
 #nice h2 .suffix {
-  display: inline-block;
-  width: 18px;
-  height: 12px;
-  margin-left: 8px;
-  vertical-align: middle;
-  background:
-    linear-gradient(70deg, transparent 46%, #2f6b45 46% 54%, transparent 54%),
-    linear-gradient(90deg, transparent 46%, #1f4d32 46% 54%, transparent 54%),
-    linear-gradient(110deg, transparent 46%, #2f6b45 46% 54%, transparent 54%);
+  display: none;
 }
 
 #nice h3 {
@@ -105,14 +88,7 @@ export default `/* 松绿：松针、松果与林间深绿 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 12px;
-  height: 10px;
-  margin-right: 8px;
-  vertical-align: middle;
-  background:
-    linear-gradient(70deg, transparent 46%, #2f6b45 46% 54%, transparent 54%),
-    linear-gradient(110deg, transparent 46%, #2f6b45 46% 54%, transparent 54%);
+  display: none;
 }
 
 #nice h3 .content {

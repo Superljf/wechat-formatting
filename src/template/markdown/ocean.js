@@ -29,37 +29,32 @@ export default `/* 海蓝：潮线、浪花与深海青蓝 */
 
 #nice h1 {
   margin: 1.7em 0 1em;
+  padding: 4px 0 8px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.08em;
+  border-bottom: 2px solid #7eb8c6;
 }
 
-/* 一级标题上方：浪 */
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 78px;
-  height: 14px;
-  margin: 0 auto 10px;
-  background:
-    radial-gradient(ellipse 12px 8px at 12px 12px, transparent 7px, #1a7f96 7.5px 9.5px, transparent 10px) 0 0 / 24px 14px,
-    radial-gradient(ellipse 12px 8px at 12px 12px, transparent 7px, #7eb8c6 7.5px 9px, transparent 9.5px) 12px 2px / 24px 14px;
+#nice h1 .prefix,
+#nice h1 .suffix {
+  display: inline;
+  color: #7eb8c6;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "～ ";
+}
+
+#nice h1 .suffix:before {
+  content: " ～";
 }
 
 #nice h1 .content {
   display: inline;
   color: #0d5c73;
-}
-
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 96px;
-  height: 8px;
-  margin: 10px auto 0;
-  background:
-    radial-gradient(ellipse 10px 5px at 10px 6px, #0d5c73 55%, transparent 57%) 0 0 / 20px 8px,
-    radial-gradient(ellipse 10px 5px at 10px 6px, #7eb8c6 55%, transparent 57%) 10px 1px / 20px 8px;
 }
 
 #nice h2 {
@@ -85,19 +80,11 @@ export default `/* 海蓝：潮线、浪花与深海青蓝 */
   display: inline;
   padding-bottom: 3px;
   color: #0d5c73;
-  background:
-    radial-gradient(ellipse 8px 4px at 8px 100%, #7eb8c6 55%, transparent 57%) 0 100% / 16px 6px repeat-x;
+  border-bottom: 2px solid #7eb8c6;
 }
 
 #nice h2 .suffix {
-  display: inline-block;
-  width: 16px;
-  height: 10px;
-  margin-left: 8px;
-  vertical-align: middle;
-  border-radius: 50% 50% 40% 40%;
-  background: #d7eef2;
-  box-shadow: inset 0 -3px 0 #1a7f96;
+  display: none;
 }
 
 #nice h3 {
@@ -106,13 +93,7 @@ export default `/* 海蓝：潮线、浪花与深海青蓝 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 14px;
-  height: 8px;
-  margin-right: 8px;
-  vertical-align: middle;
-  border-radius: 50% 50% 40% 40%;
-  background: #1a7f96;
+  display: none;
 }
 
 #nice h3 .content {

@@ -29,40 +29,32 @@ export default `/* 暖砂：沙丘、砂粒与暖米色 */
 
 #nice h1 {
   margin: 1.7em 0 1em;
+  padding: 4px 0 8px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.08em;
+  border-bottom: 2px solid #c9a06e;
 }
 
-/* 一级标题上方：沙丘 */
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 72px;
-  height: 18px;
-  margin: 0 auto 10px;
-  border-radius: 50% 50% 0 0;
-  background:
-    radial-gradient(circle at 18% 70%, #d8b48a 0 1.5px, transparent 2px),
-    radial-gradient(circle at 42% 55%, #c49a6c 0 1.5px, transparent 2px),
-    radial-gradient(circle at 68% 72%, #d8b48a 0 1.5px, transparent 2px),
-    linear-gradient(#f0dcc0, #c9a06e);
+#nice h1 .prefix,
+#nice h1 .suffix {
+  display: inline;
+  color: #c9a06e;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "· ";
+}
+
+#nice h1 .suffix:before {
+  content: " ·";
 }
 
 #nice h1 .content {
   display: inline;
   color: #8a6238;
-}
-
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 88px;
-  height: 6px;
-  margin: 10px auto 0;
-  background:
-    radial-gradient(ellipse 10px 4px at 10px 3px, #c9a06e 60%, transparent 62%) 0 0 / 20px 6px,
-    radial-gradient(ellipse 10px 4px at 10px 3px, #e4c9a4 60%, transparent 62%) 10px 0 / 20px 6px;
 }
 
 #nice h2 {
@@ -79,10 +71,7 @@ export default `/* 暖砂：沙丘、砂粒与暖米色 */
   text-align: center;
   vertical-align: middle;
   color: #8a6238;
-  background:
-    radial-gradient(circle at 30% 35%, #f6ead8 0 2px, transparent 2.4px),
-    radial-gradient(circle at 70% 62%, #e8d0b0 0 1.6px, transparent 2px),
-    #f3e2cc;
+  background: #f3e2cc;
   border-radius: 50%;
   font-size: 12px;
   letter-spacing: 0;
@@ -104,13 +93,7 @@ export default `/* 暖砂：沙丘、砂粒与暖米色 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  vertical-align: middle;
-  border-radius: 50%;
-  background: #c9a06e;
+  display: none;
 }
 
 #nice h3 .content {

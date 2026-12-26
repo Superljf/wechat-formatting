@@ -32,11 +32,26 @@ export default `/* 月份牌：海派复古，取花边、年月与旧广告色 
   padding: 12px 10px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.08em;
   border: 2px solid #c9a36a;
-  outline: 1px solid #9c3b4a;
-  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff8ee, 0 0 0 4px #9c3b4a;
   background: #fff8ee;
+}
+
+#nice h1 .prefix,
+#nice h1 .suffix {
+  display: inline;
+  color: #c9a36a;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "★ ";
+}
+
+#nice h1 .suffix:before {
+  content: " ★";
 }
 
 #nice h1 .content {
@@ -72,13 +87,7 @@ export default `/* 月份牌：海派复古，取花边、年月与旧广告色 
 }
 
 #nice h2 .suffix {
-  display: inline-block;
-  width: 18px;
-  height: 8px;
-  margin-left: 8px;
-  vertical-align: middle;
-  border-top: 1px solid #c9a36a;
-  border-bottom: 1px solid #c9a36a;
+  display: none;
 }
 
 #nice h3 {

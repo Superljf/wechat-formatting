@@ -29,31 +29,28 @@ export default `/* 剪纸：正红与米白，取窗花、方胜与对称镂空 
 
 #nice h1 {
   margin: 1.7em 0 1em;
+  padding: 12px 8px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.1em;
-}
-
-#nice h1:before,
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 18px;
-  height: 18px;
-  margin: 0 auto;
+  background: #fff7f4;
   border: 2px solid #c41e3a;
-  background:
-    linear-gradient(#c41e3a, #c41e3a) center/8px 2px no-repeat,
-    linear-gradient(#c41e3a, #c41e3a) center/2px 8px no-repeat,
-    #fff7f4;
 }
 
-#nice h1:before {
-  margin-bottom: 10px;
+#nice h1 .prefix,
+#nice h1 .suffix {
+  display: inline;
+  color: #c41e3a;
+  letter-spacing: 0;
 }
 
-#nice h1:after {
-  margin-top: 10px;
+#nice h1 .prefix:before {
+  content: "❖ ";
+}
+
+#nice h1 .suffix:before {
+  content: " ❖";
 }
 
 #nice h1 .content {
@@ -92,15 +89,7 @@ export default `/* 剪纸：正红与米白，取窗花、方胜与对称镂空 
 }
 
 #nice h2 .suffix {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin-left: 8px;
-  vertical-align: middle;
-  border: 2px solid #c41e3a;
-  background:
-    linear-gradient(#c41e3a, #c41e3a) center/6px 2px no-repeat,
-    linear-gradient(#c41e3a, #c41e3a) center/2px 6px no-repeat;
+  display: none;
 }
 
 #nice h3 {
@@ -109,13 +98,7 @@ export default `/* 剪纸：正红与米白，取窗花、方胜与对称镂空 
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 8px;
-  vertical-align: middle;
-  border: 2px solid #c41e3a;
-  background: #fff7f4;
+  display: none;
 }
 
 #nice h3 .content {

@@ -29,36 +29,33 @@ export default `/* 敦煌：石青、石绿、朱砂与泥金，取莫高窟壁�
 
 #nice h1 {
   margin: 1.7em 0 1em;
+  padding: 4px 0 8px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.1em;
+  border-bottom: 2px solid #c4a15a;
 }
 
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 44px;
-  height: 22px;
-  margin: 0 auto 10px;
-  border: 2px solid #c4a15a;
-  border-bottom: none;
-  border-radius: 22px 22px 0 0;
-  background: linear-gradient(#f6ead6, #fffdf8);
+#nice h1 .prefix,
+#nice h1 .suffix {
+  display: inline;
+  color: #c4a15a;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "◆ ";
+}
+
+#nice h1 .suffix:before {
+  content: " ◆";
 }
 
 #nice h1 .content {
   display: inline;
-  padding: 0 4px 2px;
+  padding: 0 4px;
   color: #8c3b24;
-}
-
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 96px;
-  height: 4px;
-  margin: 10px auto 0;
-  background: linear-gradient(90deg, #b5452a 0 33%, #c4a15a 33% 66%, #1f6f78 66% 100%);
 }
 
 #nice h2 {
@@ -89,13 +86,7 @@ export default `/* 敦煌：石青、石绿、朱砂与泥金，取莫高窟壁�
 }
 
 #nice h2 .suffix {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-left: 8px;
-  vertical-align: middle;
-  background: #b5452a;
-  border: 1px solid #c4a15a;
+  display: none;
 }
 
 #nice h3 {
@@ -104,15 +95,7 @@ export default `/* 敦煌：石青、石绿、朱砂与泥金，取莫高窟壁�
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 8px;
-  vertical-align: middle;
-  border: 2px solid #2f7d57;
-  border-bottom: none;
-  border-radius: 8px 8px 0 0;
-  background: #f6ead6;
+  display: none;
 }
 
 #nice h3 .content {

@@ -29,35 +29,35 @@ export default `/* 竹简：浅褐与竹青，取简牍编绳与竖简 */
 
 #nice h1 {
   margin: 1.7em 0 1em;
+  padding: 12px 8px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.14em;
+  background: #f7f1e4;
+  border-left: 4px solid #8a9a5b;
+  border-right: 4px solid #8a9a5b;
 }
 
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 8px;
-  height: 28px;
-  margin: 0 auto 10px;
-  background: repeating-linear-gradient(
-    to bottom,
-    #8a9a5b 0 6px,
-    #c4b48a 6px 8px
-  );
+#nice h1 .prefix {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  color: #f7f1e4;
+  background: #8a9a5b;
+  letter-spacing: 0;
+  font-size: 12px;
+  line-height: 20px;
+  vertical-align: middle;
+}
+
+#nice h1 .prefix:before {
+  content: "简";
 }
 
 #nice h1 .content {
   display: inline;
   color: #5c4a32;
-}
-
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 48px;
-  margin: 10px auto 0;
-  border-bottom: 1px solid #8a9a5b;
 }
 
 #nice h2 {
@@ -93,16 +93,7 @@ export default `/* 竹简：浅褐与竹青，取简牍编绳与竖简 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 6px;
-  height: 16px;
-  margin-right: 8px;
-  vertical-align: middle;
-  background: repeating-linear-gradient(
-    to bottom,
-    #8a9a5b 0 4px,
-    #c4b48a 4px 6px
-  );
+  display: none;
 }
 
 #nice h3 .content {

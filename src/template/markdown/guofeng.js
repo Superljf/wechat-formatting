@@ -30,32 +30,29 @@ export default `/* 国风：朱砂红、公众号默认字体，适合历史与�
 
 #nice h1 {
   margin: 1.6em 0 1em;
-  padding: 10px 8px;
+  padding: 12px 8px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.08em;
   border-top: 2px solid #8b1e22;
   border-bottom: 2px solid #8b1e22;
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(139, 30, 34, 0.03),
-    rgba(139, 30, 34, 0.03) 2px,
-    transparent 2px,
-    transparent 8px
-  );
+  background: #fff8f6;
 }
 
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 18px;
-  height: 18px;
-  margin: 0 auto 8px;
-  border: 2px solid #8b1e22;
-  background:
-    linear-gradient(#8b1e22, #8b1e22) center / 8px 2px no-repeat,
-    linear-gradient(#8b1e22, #8b1e22) center / 2px 8px no-repeat,
-    #fff8f6;
+#nice h1 .prefix,
+#nice h1 .suffix {
+  display: inline;
+  color: #8b1e22;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "〔";
+}
+
+#nice h1 .suffix:before {
+  content: "〕";
 }
 
 #nice h1 .content {

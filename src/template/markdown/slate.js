@@ -29,36 +29,28 @@ export default `/* 墨灰：墨晕、飞白与宣纸灰 */
 
 #nice h1 {
   margin: 1.7em 0 1em;
+  padding: 4px 0 10px;
   text-align: center;
   font-size: 16px;
-  letter-spacing: 0.12em;
+  line-height: 1.8;
+  letter-spacing: 0.2em;
+  border-bottom: 1px solid #1f1f1f;
 }
 
-/* 一级标题上方：墨晕 */
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 28px;
-  height: 22px;
-  margin: 0 auto 10px;
-  border-radius: 60% 40% 55% 45%;
-  background:
-    radial-gradient(circle at 40% 40%, #1f1f1f 0 8px, #5a5a5a 12px, transparent 16px);
+#nice h1 .prefix {
+  display: inline;
+  margin-right: 8px;
+  color: #1f1f1f;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "●";
 }
 
 #nice h1 .content {
   display: inline;
   color: #1f1f1f;
-}
-
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 92px;
-  height: 6px;
-  margin: 10px auto 0;
-  background: linear-gradient(90deg, transparent, #1f1f1f 18%, #6a6a6a 52%, #1f1f1f 78%, transparent);
-  opacity: 0.85;
 }
 
 #nice h2 {
@@ -75,8 +67,7 @@ export default `/* 墨灰：墨晕、飞白与宣纸灰 */
   text-align: center;
   vertical-align: middle;
   color: #f6f4f0;
-  background:
-    radial-gradient(circle at 35% 35%, #3a3a3a 0 10px, #1f1f1f 16px);
+  background: #1f1f1f;
   border-radius: 58% 42% 50% 50%;
   font-size: 12px;
   letter-spacing: 0;
@@ -98,13 +89,7 @@ export default `/* 墨灰：墨晕、飞白与宣纸灰 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 8px;
-  vertical-align: middle;
-  border-radius: 60% 40% 55% 45%;
-  background: #1f1f1f;
+  display: none;
 }
 
 #nice h3 .content {

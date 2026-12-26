@@ -29,36 +29,34 @@ export default `/* 青花：钴蓝与瓷白，取青花瓷盘沿与缠枝 */
 
 #nice h1 {
   margin: 1.7em 0 1em;
+  padding: 12px 8px;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0.12em;
+  background: #f4f8fc;
+  border: 2px solid #1e4d8c;
+  border-radius: 18px;
 }
 
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 8px;
-  border: 2px solid #1e4d8c;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 7px #7ea0c9;
-  background: #f4f8fc;
+#nice h1 .prefix,
+#nice h1 .suffix {
+  display: inline;
+  color: #7ea0c9;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "◈ ";
+}
+
+#nice h1 .suffix:before {
+  content: " ◈";
 }
 
 #nice h1 .content {
   display: inline;
   color: #1e4d8c;
-}
-
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 72px;
-  height: 8px;
-  margin: 10px auto 0;
-  border-top: 2px solid #1e4d8c;
-  border-bottom: 1px solid #7ea0c9;
 }
 
 #nice h2 {
@@ -89,14 +87,7 @@ export default `/* 青花：钴蓝与瓷白，取青花瓷盘沿与缠枝 */
 }
 
 #nice h2 .suffix {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-left: 8px;
-  vertical-align: middle;
-  border: 1px solid #1e4d8c;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 3px #7ea0c9;
+  display: none;
 }
 
 #nice h3 {
@@ -105,14 +96,7 @@ export default `/* 青花：钴蓝与瓷白，取青花瓷盘沿与缠枝 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 8px;
-  vertical-align: middle;
-  border: 1px solid #1e4d8c;
-  border-radius: 50%;
-  background: #d6e4f2;
+  display: none;
 }
 
 #nice h3 .content {

@@ -29,41 +29,30 @@ export default `/* 藕荷：荷花粉与藕色，取荷花、荷叶与藕片 */
 
 #nice h1 {
   margin: 1.6em 0 0.9em;
+  padding: 4px 0;
   text-align: center;
   font-size: 16px;
+  line-height: 1.8;
 }
 
-/* 一级标题上方：荷花 */
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 42px;
-  height: 30px;
-  margin: 0 auto 8px;
-  background:
-    radial-gradient(ellipse 7px 13px at 50% 78%, #c45d78 0 68%, transparent 70%),
-    radial-gradient(ellipse 6px 12px at 28% 70%, #e08aa0 0 68%, transparent 70%),
-    radial-gradient(ellipse 6px 12px at 72% 70%, #e08aa0 0 68%, transparent 70%),
-    radial-gradient(ellipse 5px 11px at 38% 50%, #f0b4c2 0 68%, transparent 70%),
-    radial-gradient(ellipse 5px 11px at 62% 50%, #f0b4c2 0 68%, transparent 70%),
-    radial-gradient(circle at 50% 84%, #e2c36a 0 3px, transparent 4px);
+#nice h1 .prefix,
+#nice h1 .suffix {
+  display: inline;
+  color: #e08aa0;
+  letter-spacing: 0;
+}
+
+#nice h1 .prefix:before {
+  content: "❀ ";
+}
+
+#nice h1 .suffix:before {
+  content: " ❀";
 }
 
 #nice h1 .content {
   display: inline;
   color: #b85c72;
-}
-
-/* 一级标题下方：荷叶 */
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 26px;
-  height: 16px;
-  margin: 10px auto 0;
-  border-radius: 0 80% 0 80%;
-  background: #6a9460;
-  box-shadow: 10px 2px 0 -2px #8fb07a;
 }
 
 #nice h2 {
@@ -82,11 +71,7 @@ export default `/* 藕荷：荷花粉与藕色，取荷花、荷叶与藕片 */
   text-align: center;
   vertical-align: middle;
   color: #8a5c52;
-  background-color: #f3e0d4;
-  background-image:
-    radial-gradient(circle at 22% 36%, #fff8f3 0 2.4px, transparent 2.8px),
-    radial-gradient(circle at 78% 34%, #fff8f3 0 2.2px, transparent 2.6px),
-    radial-gradient(circle at 48% 78%, #fff8f3 0 2.4px, transparent 2.8px);
+  background: #f3e0d4;
   border: 2px solid #c4a090;
   border-radius: 50%;
   font-size: 12px;
@@ -106,13 +91,7 @@ export default `/* 藕荷：荷花粉与藕色，取荷花、荷叶与藕片 */
 
 /* 二级标题后缀：小荷叶 */
 #nice h2 .suffix {
-  display: inline-block;
-  width: 14px;
-  height: 10px;
-  margin-left: 8px;
-  vertical-align: middle;
-  border-radius: 0 80% 0 80%;
-  background: #6a9460;
+  display: none;
 }
 
 #nice h3 {
@@ -121,13 +100,7 @@ export default `/* 藕荷：荷花粉与藕色，取荷花、荷叶与藕片 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 10px;
-  height: 12px;
-  margin-right: 8px;
-  vertical-align: middle;
-  border-radius: 80% 80% 40% 40%;
-  background: #e08aa0;
+  display: none;
 }
 
 #nice h3 .content {

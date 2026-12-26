@@ -40,6 +40,7 @@ export default `/*默认样式，最佳实践*/
 }
 #nice h1 {
   font-size: 16px;
+  line-height: 1.8;
 }
 #nice h2 {
   font-size: 16px;

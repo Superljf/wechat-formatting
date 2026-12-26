@@ -30,17 +30,34 @@ export default `/* 素笺：信笺纸、朱丝栏与页码 */
 #nice h1 {
   margin: 1.7em 0 1em;
   padding: 14px 16px 14px 20px;
-  text-align: center;
+  text-align: left;
   font-size: 16px;
-  letter-spacing: 0.1em;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
   background: #fbf6ea;
+  border: 1px solid #e6d8c0;
   border-left: 3px solid #b5523f;
-  box-shadow: inset 0 0 0 1px #e6d8c0;
 }
 
 #nice h1 .content {
   display: inline;
   color: #3d3832;
+}
+
+#nice h1 .suffix {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 5px;
+  color: #fff8f3;
+  background: #b5523f;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+#nice h1 .suffix:before {
+  content: "笺";
 }
 
 #nice h2 {
@@ -81,12 +98,7 @@ export default `/* 素笺：信笺纸、朱丝栏与页码 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  vertical-align: middle;
-  background: #b5523f;
+  display: none;
 }
 
 #nice h3 .content {

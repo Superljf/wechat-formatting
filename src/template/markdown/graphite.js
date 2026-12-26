@@ -29,36 +29,17 @@ export default `/* 石墨：铅笔稿、石墨笔触与纸面灰 */
 
 #nice h1 {
   margin: 1.7em 0 1em;
-  text-align: center;
+  padding: 4px 0 8px;
+  text-align: left;
   font-size: 16px;
-  letter-spacing: 0.06em;
-}
-
-/* 一级标题上方：铅笔 */
-#nice h1:before {
-  content: "";
-  display: block;
-  width: 54px;
-  height: 8px;
-  margin: 0 auto 10px;
-  background:
-    linear-gradient(90deg, #c4a06a 0 8px, #2b2b2b 8px 46px, #8a8a8a 46px 54px);
-  clip-path: polygon(0 20%, 8px 0, 46px 0, 54px 50%, 46px 100%, 8px 100%, 0 80%);
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  border-bottom: 1px dashed #4a4a4a;
 }
 
 #nice h1 .content {
   display: inline;
   color: #2b2b2b;
-}
-
-#nice h1:after {
-  content: "";
-  display: block;
-  width: 80px;
-  height: 3px;
-  margin: 10px auto 0;
-  background: linear-gradient(90deg, transparent, #4a4a4a 12%, #2b2b2b 50%, #6a6a6a 88%, transparent);
-  box-shadow: 0 2px 0 rgba(43, 43, 43, 0.18);
 }
 
 #nice h2 {
@@ -95,13 +76,7 @@ export default `/* 石墨：铅笔稿、石墨笔触与纸面灰 */
 }
 
 #nice h3 .prefix {
-  display: inline-block;
-  width: 14px;
-  height: 3px;
-  margin-right: 8px;
-  vertical-align: middle;
-  background: #4a4a4a;
-  box-shadow: 0 2px 0 rgba(74, 74, 74, 0.25);
+  display: none;
 }
 
 #nice h3 .content {

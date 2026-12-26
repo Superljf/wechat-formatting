@@ -29,11 +29,12 @@ export default `/* 碑帖：墨色与界格，取碑额、朱丝栏与拓本 */
 
 #nice h1 {
   margin: 1.7em 0 1em;
-  padding: 10px 8px 8px;
+  padding: 12px 8px 10px;
   text-align: center;
   font-size: 16px;
-  letter-spacing: 0.18em;
-  border-top: 4px solid #111111;
+  line-height: 1.8;
+  letter-spacing: 0.22em;
+  border-top: 5px solid #111111;
   border-bottom: 1px solid #111111;
 }
 
